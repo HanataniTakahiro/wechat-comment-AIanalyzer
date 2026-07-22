@@ -1,0 +1,3242 @@
+[
+  {
+    "word": "好",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "棒",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "赞",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "优秀",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "精彩",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "完美",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "喜欢",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "爱",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "支持",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "点赞",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "厉害",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "牛",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "强",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "给力",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "感谢",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "谢谢",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "感恩",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "满意",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "开心",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "高兴",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "太棒了",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "很好",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "真棒",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "出色",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "卓越",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "经典",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "精美",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "感动",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "暖心",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "温馨",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "幸福",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "美好",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "漂亮",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "可爱",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "酷",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "期待",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "希望",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "祝福",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "恭喜",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "致敬",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "佩服",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "崇拜",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "羡慕",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "正能量",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "积极",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "乐观",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "进步",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "发展",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "成功",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "胜利",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "突破",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "专业",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "敬业",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "负责",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "认真",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "用心",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "努力",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "奋斗",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "坚持",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "创新",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "创意",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "独特",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "新颖",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "非凡",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "良心",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "真诚",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "真实",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "可靠",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "可信",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "放心",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "安心",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "贴心",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "温暖",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "受益匪浅",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "学到了",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "值得",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "加油",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "继续",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "不错",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "推荐",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "分享",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "收藏",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "转发",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "关注",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "订阅",
+    "sentiment": "positive",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "差",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "烂",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "垃圾",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "废物",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "讨厌",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "恨",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "反感",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "失望",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "糟糕",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "差劲",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "无语",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "无奈",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "郁闷",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "烦躁",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "生气",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "愤怒",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "可恶",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "恶心",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "难看",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "假",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "骗",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "欺骗",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "虚假",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "虚伪",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "坑",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "坑人",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "黑心",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "无良",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "恶劣",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "无聊",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "乏味",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "平庸",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "一般",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "过时",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "落伍",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "老套",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "陈旧",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "失败",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "困难",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "痛苦",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "难受",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "负面",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "消极",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "悲观",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "阴暗",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "失误",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "错误",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "缺陷",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "不足",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "缺点",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "短板",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "问题",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "标题党",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "肤浅",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "敷衍",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "浪费",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "太监",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "水军",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "洗地",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "托",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "注水",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "标题",
+    "sentiment": "negative",
+    "category": "",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "的",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "了",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "是",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "我",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "你",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "他",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "她",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "它",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "们",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "这",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "那",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "有",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "在",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "和",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "与",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "就",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "都",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "也",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "要",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "会",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "可以",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "能",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "不",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "没",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "很",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "非常",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "一个",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "一",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "个",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "把",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "被",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "让",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "给",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "对",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "到",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "从",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "向",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "比",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "更",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "最",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "还",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "又",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "但",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "而是",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "如果",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "因为",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "所以",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "虽然",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "然而",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "但是",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "不过",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "然后",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "接着",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "于是",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "啊",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "呀",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "吧",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "呢",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "吗",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "哦",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "嗯",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "哈",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "嘿",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "哇",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "哎",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "唉",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "这个",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "那个",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "什么",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "怎么",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "如何",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "为什么",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "哪",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "自己",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "别人",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "大家",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "我们",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "你们",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "他们",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "她们",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "它们",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "上",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "下",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "里",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "外",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "前",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "后",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "左",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "右",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "中",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "内",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "间",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "这里",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "那里",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "这样",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "那样",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "这么",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "那么",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "怎么样",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "多少",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "几",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "几个",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "所有",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "全部",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "有些",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "可能",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "应该",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "必须",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "需要",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "想要",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "觉得",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "认为",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "知道",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "看",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "说",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "想",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "做",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "去",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "来",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "回",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "出",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "进",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "过",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "起",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "用",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "为",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "还是",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "或者",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "而且",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "以及",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "真的",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "其实",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "确实",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "当然",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "只是",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "感觉",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "有点",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "一些",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "一种",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "一样",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "一直",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "已经",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "没有",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "不是",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "就是",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "只有",
+    "sentiment": null,
+    "category": "",
+    "is_stopword": true,
+    "enabled": true,
+    "source": "seed",
+    "created_at": "",
+    "updated_at": ""
+  },
+  {
+    "word": "玩家权益",
+    "sentiment": "negative",
+    "category": null,
+    "is_stopword": false,
+    "enabled": true,
+    "source": "manual",
+    "created_at": "2026-07-22T09:31:49.230040Z",
+    "updated_at": "2026-07-22T09:31:49.230040Z"
+  },
+  {
+    "word": "福利补偿",
+    "sentiment": "negative",
+    "category": null,
+    "is_stopword": false,
+    "enabled": true,
+    "source": "manual",
+    "created_at": "2026-07-22T09:31:56.847774Z",
+    "updated_at": "2026-07-22T09:31:56.847774Z"
+  },
+  {
+    "word": "官方回应",
+    "sentiment": "negative",
+    "category": null,
+    "is_stopword": false,
+    "enabled": true,
+    "source": "manual",
+    "created_at": "2026-07-22T09:32:03.268658Z",
+    "updated_at": "2026-07-22T09:32:03.268658Z"
+  },
+  {
+    "word": "退游",
+    "sentiment": "negative",
+    "category": "玩家行为",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740619Z",
+    "updated_at": "2026-07-22T09:32:04.740619Z"
+  },
+  {
+    "word": "公会bug",
+    "sentiment": "negative",
+    "category": "游戏问题",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740623Z",
+    "updated_at": "2026-07-22T09:32:04.740623Z"
+  },
+  {
+    "word": "扭蛋",
+    "sentiment": "neutral",
+    "category": "游戏机制",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740625Z",
+    "updated_at": "2026-07-22T09:32:04.740625Z"
+  },
+  {
+    "word": "白嫖",
+    "sentiment": "neutral",
+    "category": "玩家行为",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740627Z",
+    "updated_at": "2026-07-22T09:32:04.740627Z"
+  },
+  {
+    "word": "重氪玩家",
+    "sentiment": "neutral",
+    "category": "玩家分层",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740630Z",
+    "updated_at": "2026-07-22T09:32:04.740630Z"
+  },
+  {
+    "word": "抽卡概率",
+    "sentiment": "negative",
+    "category": "游戏机制",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740632Z",
+    "updated_at": "2026-07-22T09:32:04.740632Z"
+  },
+  {
+    "word": "活动规则",
+    "sentiment": "negative",
+    "category": "游戏运营",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740633Z",
+    "updated_at": "2026-07-22T09:32:04.740633Z"
+  },
+  {
+    "word": "道具补偿",
+    "sentiment": "neutral",
+    "category": "玩家诉求",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740635Z",
+    "updated_at": "2026-07-22T09:32:04.740635Z"
+  },
+  {
+    "word": "系统bug",
+    "sentiment": "negative",
+    "category": "游戏问题",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740637Z",
+    "updated_at": "2026-07-22T09:32:04.740637Z"
+  },
+  {
+    "word": "充值争议",
+    "sentiment": "negative",
+    "category": "玩家诉求",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740639Z",
+    "updated_at": "2026-07-22T09:32:04.740639Z"
+  },
+  {
+    "word": "工会限制",
+    "sentiment": "negative",
+    "category": "游戏机制",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740641Z",
+    "updated_at": "2026-07-22T09:32:04.740641Z"
+  },
+  {
+    "word": "虚假宣传",
+    "sentiment": "negative",
+    "category": "玩家诉求",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740642Z",
+    "updated_at": "2026-07-22T09:32:04.740642Z"
+  },
+  {
+    "word": "退款诉求",
+    "sentiment": "negative",
+    "category": "玩家诉求",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740644Z",
+    "updated_at": "2026-07-22T09:32:04.740644Z"
+  },
+  {
+    "word": "游戏体验",
+    "sentiment": "negative",
+    "category": "玩家反馈",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740646Z",
+    "updated_at": "2026-07-22T09:32:04.740646Z"
+  },
+  {
+    "word": "氪金体验",
+    "sentiment": "negative",
+    "category": "玩家反馈",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740648Z",
+    "updated_at": "2026-07-22T09:32:04.740648Z"
+  },
+  {
+    "word": "玩家投诉",
+    "sentiment": "negative",
+    "category": "玩家反馈",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740649Z",
+    "updated_at": "2026-07-22T09:32:04.740649Z"
+  },
+  {
+    "word": "游戏机制",
+    "sentiment": "neutral",
+    "category": "游戏设计",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740651Z",
+    "updated_at": "2026-07-22T09:32:04.740651Z"
+  },
+  {
+    "word": "游戏平衡",
+    "sentiment": "neutral",
+    "category": "游戏设计",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740653Z",
+    "updated_at": "2026-07-22T09:32:04.740653Z"
+  },
+  {
+    "word": "活动优化",
+    "sentiment": "neutral",
+    "category": "运营改进",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740655Z",
+    "updated_at": "2026-07-22T09:32:04.740655Z"
+  },
+  {
+    "word": "游戏延迟",
+    "sentiment": "negative",
+    "category": "技术问题",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740656Z",
+    "updated_at": "2026-07-22T09:32:04.740656Z"
+  },
+  {
+    "word": "游戏修复",
+    "sentiment": "neutral",
+    "category": "技术问题",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740658Z",
+    "updated_at": "2026-07-22T09:32:04.740658Z"
+  },
+  {
+    "word": "玩家流失",
+    "sentiment": "negative",
+    "category": "玩家行为",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740660Z",
+    "updated_at": "2026-07-22T09:32:04.740660Z"
+  },
+  {
+    "word": "游戏体验差",
+    "sentiment": "negative",
+    "category": "玩家反馈",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740661Z",
+    "updated_at": "2026-07-22T09:32:04.740661Z"
+  },
+  {
+    "word": "游戏内容",
+    "sentiment": "neutral",
+    "category": "游戏设计",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740663Z",
+    "updated_at": "2026-07-22T09:32:04.740663Z"
+  },
+  {
+    "word": "游戏公平性",
+    "sentiment": "negative",
+    "category": "游戏设计",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740665Z",
+    "updated_at": "2026-07-22T09:32:04.740665Z"
+  },
+  {
+    "word": "玩家反馈",
+    "sentiment": "neutral",
+    "category": "玩家反馈",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740667Z",
+    "updated_at": "2026-07-22T09:32:04.740667Z"
+  },
+  {
+    "word": "游戏功能",
+    "sentiment": "neutral",
+    "category": "游戏设计",
+    "is_stopword": false,
+    "enabled": true,
+    "source": "ai-optimize",
+    "created_at": "2026-07-22T09:32:04.740669Z",
+    "updated_at": "2026-07-22T09:32:04.740669Z"
+  },
+  {
+    "word": "弹弹",
+    "sentiment": null,
+    "category": null,
+    "is_stopword": true,
+    "enabled": true,
+    "source": "manual",
+    "created_at": "2026-07-22T09:38:09.871091Z",
+    "updated_at": "2026-07-22T09:38:09.871091Z"
+  }
+]

@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微信公众号评论区舆情分析工具</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2.1.0/dist/echarts-wordcloud.min.js" crossorigin="anonymous"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px;color:#333}
+.container{max-width:1400px;margin:0 auto}
+.header{text-align:center;color:#fff;margin-bottom:30px}
+.header h1{font-size:2.4em;margin-bottom:8px;text-shadow:2px 2px 4px rgba(0,0,0,.2)}
+.header p{font-size:1.05em;opacity:.9}
+.main-card{background:#fff;border-radius:20px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.3);margin-bottom:30px}
+.mode-selector{display:flex;gap:12px;margin-bottom:25px;justify-content:center}
+.mode-btn{padding:11px 28px;border:2px solid #667eea;background:#fff;color:#667eea;border-radius:25px;cursor:pointer;font-size:15px;font-weight:600;transition:all .3s}
+.mode-btn:hover,.mode-btn.active{background:#667eea;color:#fff;transform:translateY(-2px)}
+.input-section{margin-bottom:20px}
+.input-group{margin-bottom:12px}
+.input-group label{display:block;margin-bottom:6px;font-weight:600;font-size:14px}
+.url-input{width:100%;padding:13px 18px;border:2px solid #e0e0e0;border-radius:10px;font-size:15px;transition:border .3s;outline:none}
+.url-input:focus{border-color:#667eea}
+.url-list{display:flex;flex-direction:column;gap:8px}
+.url-item{display:flex;gap:8px;align-items:center}
+.url-item input{flex:1}
+.btn-sm{padding:8px 14px;border:none;border-radius:8px;cursor:pointer;font-size:13px;transition:all .3s;color:#fff}
+.btn-add{background:#2ecc71}.btn-add:hover{background:#27ae60}
+.btn-rm{background:#e74c3c}.btn-rm:hover{background:#c0392b}
+.btn-analyze{width:100%;padding:16px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:600;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-analyze:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(102,126,234,.4)}
+.btn-analyze:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.loading{display:none;text-align:center;padding:40px}
+.loading.show{display:block}
+.spinner{width:50px;height:50px;border:4px solid #f3f3f3;border-top:4px solid #667eea;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 15px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.results{display:none}.results.show{display:block}
+.section-title{font-size:1.4em;color:#333;margin:25px 0 15px;padding-bottom:8px;border-bottom:3px solid #667eea}
+.summary-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:25px}
+.summary-card{color:#fff;padding:22px 15px;border-radius:15px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.summary-card .value{font-size:2.4em;font-weight:bold}
+.summary-card .label{font-size:.85em;opacity:.9;margin-top:4px}
+.sc-purple{background:linear-gradient(135deg,#667eea,#764ba2)}
+.sc-green{background:linear-gradient(135deg,#2ecc71,#27ae60)}
+.sc-blue{background:linear-gradient(135deg,#3498db,#2980b9)}
+.sc-red{background:linear-gradient(135deg,#e74c3c,#c0392b)}
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px;margin-bottom:25px}
+.chart-card{background:#f8f9fa;border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.chart-card h3{color:#333;margin-bottom:12px;font-size:1.1em}
+.chart-card canvas{width:100%!important;max-height:350px}
+.word-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.word-tag{background:#e3f2fd;color:#1976d2;padding:6px 13px;border-radius:18px;font-size:13px;font-weight:500}
+.word-tag.pos{background:#d4edda;color:#155724}
+.word-tag.neg{background:#f8d7da;color:#721c24}
+.table-wrap{overflow-x:auto;margin-top:15px}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{background:#667eea;color:#fff;padding:10px 8px;text-align:left;font-weight:600;white-space:nowrap}
+.data-table td{padding:8px;border-bottom:1px solid #eee;max-width:400px;word-wrap:break-word;vertical-align:top}
+.data-table td mark{background:#ffeb3b;color:#000;padding:0 2px;border-radius:2px}
+.data-table tr:hover{background:#f5f5f5}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:bold}
+.badge-pos{background:#d4edda;color:#155724}
+.badge-neu{background:#d1ecf1;color:#0c5460}
+.badge-neg{background:#f8d7da;color:#721c24}
+.desc-box{background:#f8f9fa;padding:18px;border-radius:10px;margin-bottom:20px;border-left:4px solid #667eea}
+.desc-box h3{margin-bottom:8px}
+.desc-box p{font-size:1.05em;color:#444}
+.desc-box .meta{margin-top:8px;color:#666;font-size:.95em}
+.error-msg{background:#f8d7da;color:#721c24;padding:12px;border-radius:10px;margin-bottom:15px;display:none}
+.error-msg.show{display:block}
+.wc-container{width:100%;min-height:300px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 2px;padding:15px;position:relative}
+.wc-word{display:inline-block;padding:2px 4px;line-height:1.2;white-space:nowrap;cursor:default;transition:transform .2s}
+.wc-word:hover{transform:scale(1.15)}
+.cmp-table{width:100%;border-collapse:collapse;margin:15px 0}
+.cmp-table th,.cmp-table td{padding:10px;border:1px solid #e0e0e0;text-align:center}
+.cmp-table th{background:#667eea;color:#fff}
+.cmp-table tr:nth-child(even){background:#f8f9fa}
+.debug-info{background:#fff3cd;color:#856404;padding:10px;border-radius:8px;margin-bottom:15px;font-size:13px;display:none}
+.debug-info.show{display:block}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;overflow-y:auto}
+.modal-overlay.show{display:flex}
+.modal-content{background:#fff;border-radius:16px;width:100%;max-width:900px;max-height:90vh;overflow-y:auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal-header h3{font-size:1.3em;color:#333}
+.lex-toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.lex-add{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center;padding:14px;background:#f8f9fa;border-radius:10px}
+.lex-add input{padding:8px 12px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px}
+.lex-add select{padding:8px 12px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px;background:#fff}
+.lex-filter{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.lex-filter input{padding:8px 12px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px}
+.lex-filter select{padding:8px 12px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px;background:#fff}
+.lex-table td{vertical-align:middle}
+.lex-table select{padding:4px 8px;border-radius:6px;border:1px solid #ddd;font-size:13px}
+.lex-table input[type=checkbox]{width:16px;height:16px;cursor:pointer}
+.lex-empty{color:#888;padding:20px;text-align:center}
+.lex-subpanel{background:#f8f9fa;border-radius:10px;padding:14px;margin-top:12px}
+/* Feature 1: AI word hover dropdown */
+.word-tag-wrap{position:relative;display:inline-flex;align-items:center;gap:2px}
+.word-tag-wrap .dd-toggle{cursor:pointer;font-size:10px;color:#888;user-select:none;padding:0 2px}
+.word-tag-dropdown{position:absolute;top:100%;left:0;z-index:100;background:#fff;border:1px solid #e0e0e0;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.15);min-width:82px;display:none;padding:4px 0}
+.word-tag-wrap:hover .word-tag-dropdown{display:block}
+.word-tag-dropdown div{padding:6px 14px;font-size:12px;cursor:pointer;white-space:nowrap;transition:background .15s}
+.word-tag-dropdown div:hover{background:#f0f0f0}
+.word-tag.pos-s{background:#d4edda;color:#155724;border:1px solid #c3e6cb}
+.word-tag.neg-s{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
+.word-tag.neu-s{background:#d1ecf1;color:#0c5460;border:1px solid #bee5eb}
+.word-tag.none-s{background:#e3f2fd;color:#1976d2;border:1px solid #bbdefb}
+.word-tag.stop-s{background:#e9ecef;color:#6c757d;border:1px solid #ced4da;text-decoration:line-through}
+/* Feature 2: comment filter bar */
+.filter-bar{background:#f8f9fa;border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.filter-bar .filter-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.filter-bar .filter-row:last-child{margin-bottom:0}
+.filter-bar .filter-label{font-weight:600;font-size:13px;white-space:nowrap;color:#555}
+.filter-bar .filter-row label{cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 6px;border-radius:4px}
+.filter-bar .filter-row label:hover{background:#e8e8e8}
+.filter-bar .filter-row label input[type=checkbox]{cursor:pointer;margin:0}
+.filter-bar .btn-filter-toggle{padding:4px 10px;font-size:11px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;color:#555}
+.filter-bar .btn-filter-toggle:hover{background:#eee}
+.filter-bar .filter-keyword-input{padding:6px 12px;border:1px solid #d0d0d0;border-radius:6px;font-size:13px;min-width:260px;outline:none}
+.filter-bar .filter-keyword-input:focus{border-color:#667eea;box-shadow:0 0 0 2px rgba(102,126,234,0.15)}
+#commentTableBody tr.filtered-hidden{display:none}
+@media(max-width:768px){.header h1{font-size:1.7em}.chart-grid{grid-template-columns:1fr}.mode-selector{flex-direction:column}.mode-btn{width:100%}.modal-content{padding:16px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>&#128202; 微信公众号评论区舆情分析工具</h1>
+    <p>输入公众号文章URL，智能分析评论区情感与高频词，生成可视化舆情报告</p>
+  </div>
+  <div class="main-card">
+    <div class="mode-selector">
+      <button class="mode-btn active" id="btnSingle" onclick="setMode('single',this)">&#128196; 单篇文章分析</button>
+      <button class="mode-btn" id="btnMulti" onclick="setMode('multiple',this)">&#128218; 多篇文章对比</button>
+      <button class="btn-sm btn-add" onclick="openLexiconModal()">&#128295; 词库管理</button>
+    </div>
+    <div class="input-group" style="margin-bottom:16px">
+      <label>微信公众号后台登录</label>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn-sm btn-add" id="loginBtn" onclick="doLogin()" style="padding:10px 18px;font-size:14px">&#128273; 登录公众号后台</button>
+        <button class="btn-sm btn-rm" id="logoutBtn" onclick="doLogout()" style="padding:10px 18px;font-size:14px;display:none">&#128682; 退出登录</button>
+        <span id="loginStatus" style="font-size:13px;color:#666"></span>
+      </div>
+      <p style="font-size:12px;color:#888;margin-top:6px">点击按钮会弹出浏览器，扫码登录 mp.weixin.qq.com；登录态自动保存，之后可直接分析。</p>
+    </div>
+    <div class="debug-info" id="debugInfo"></div>
+    <div class="error-msg" id="errMsg"></div>
+    <div id="singleInput" class="input-section">
+      <div class="input-group">
+        <label>选择文章（从公众号后台读取）</label>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+          <select class="url-input" id="articleSelect" onchange="selectArticle(this)" style="flex:1;min-width:220px">
+            <option value="">-- 先点击右侧「刷新文章列表」--</option>
+          </select>
+          <button class="btn-sm btn-add" id="refreshArticlesBtn" onclick="loadArticles()">&#128260; 刷新文章列表</button>
+        </div>
+        <label>留言管理页URL（选择文章后自动填充）</label>
+        <input type="text" class="url-input" id="singleUrl" placeholder="选择文章后自动填充为 mp.weixin.qq.com/misc/appmsgcomment?...">
+        <input type="hidden" id="singleCommentId">
+        <label style="margin-top:10px">或粘贴公开文章链接 / comment_id（可选）</label>
+        <input type="text" class="url-input" id="singleCommentUrl" placeholder="例如 https://mp.weixin.qq.com/s/... 或直接贴 comment_id" onchange="parseCommentUrl(this.value)">
+      </div>
+    </div>
+    <div id="multiInput" class="input-section" style="display:none">
+      <div class="input-group">
+        <label>公众号文章URL列表（至少2个）</label>
+        <div class="url-list" id="urlList">
+          <div class="url-item"><input type="text" class="url-input" placeholder="文章 1 URL"></div>
+          <div class="url-item"><input type="text" class="url-input" placeholder="文章 2 URL"></div>
+        </div>
+        <button class="btn-sm btn-add" onclick="addUrl()" style="margin-top:8px">+ 添加文章</button>
+      </div>
+    </div>
+    <button class="btn-analyze" id="goBtn" onclick="go()">&#128269; 开始分析</button>
+    <div class="loading" id="ld"><div class="spinner"></div><p>正在分析，请稍候...</p></div>
+    <div class="results" id="res"></div>
+  </div>
+</div>
+
+<!-- 词库管理模态框 -->
+<div id="lexiconModal" class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>&#128295; 词库管理</h3>
+      <button class="btn-sm btn-rm" onclick="closeLexiconModal()">关闭</button>
+    </div>
+    <div class="lex-toolbar">
+      <button class="btn-sm btn-add" onclick="importAiWordsToLexicon()">导入 AI 词</button>
+      <button class="btn-sm btn-add" onclick="runAiLabelSentiment()">AI 标注情感</button>
+      <button class="btn-sm" style="background:#3498db" onclick="exportLexicon()">导出 JSON</button>
+      <button class="btn-sm btn-rm" onclick="resetLexicon()">重置为种子词库</button>
+    </div>
+    <div class="lex-add">
+      <input type="text" id="lexNewWord" placeholder="新词" style="width:160px">
+      <select id="lexNewSentiment">
+        <option value="">未标注</option>
+        <option value="positive">正面</option>
+        <option value="negative">负面</option>
+        <option value="neutral">中性</option>
+      </select>
+      <label style="font-size:14px"><input type="checkbox" id="lexNewStopword"> 停用词</label>
+      <button class="btn-sm btn-add" onclick="addLexiconEntry()">添加</button>
+    </div>
+    <div class="lex-filter">
+      <select id="lexFilter" onchange="renderLexiconTable()">
+        <option value="all">全部</option>
+        <option value="enabled">已启用</option>
+        <option value="disabled">已禁用</option>
+        <option value="positive">正面词</option>
+        <option value="negative">负面词</option>
+        <option value="neutral">中性词</option>
+        <option value="unlabeled">未标注</option>
+        <option value="stopword">停用词</option>
+      </select>
+      <input type="text" id="lexSearch" placeholder="搜索词或类别" oninput="renderLexiconTable()" style="width:200px">
+      <span id="lexCount" style="font-size:13px;color:#666"></span>
+    </div>
+    <div id="lexiconTableWrap"></div>
+    <div id="lexiconSubpanel"></div>
+  </div>
+</div>
+
+<script>
+/* ========== 数据（ES5兼容写法） ========== */
+var POSITIVE_WORDS = {};
+['好','棒','赞','优秀','精彩','完美','喜欢','爱','支持','点赞','厉害','牛','强','给力','感谢','谢谢','感恩','满意','开心','高兴','太棒了','很好','真棒','出色','卓越','经典','精美','感动','暖心','温馨','幸福','美好','漂亮','可爱','酷','期待','希望','祝福','恭喜','致敬','佩服','崇拜','羡慕','正能量','积极','乐观','进步','发展','成功','胜利','突破','专业','敬业','负责','认真','用心','努力','奋斗','坚持','创新','创意','独特','新颖','非凡','良心','真诚','真实','可靠','可信','放心','安心','贴心','温暖','受益匪浅','学到了','值得','加油','继续','不错','推荐','分享','收藏','转发','关注','订阅'].forEach(function(w){POSITIVE_WORDS[w]=1;});
+
+var NEGATIVE_WORDS = {};
+['差','烂','垃圾','废物','讨厌','恨','反感','失望','糟糕','差劲','无语','无奈','郁闷','烦躁','生气','愤怒','可恶','恶心','难看','假','骗','欺骗','虚假','虚伪','坑','坑人','黑心','无良','恶劣','无聊','乏味','平庸','一般','过时','落伍','老套','陈旧','失败','困难','痛苦','难受','负面','消极','悲观','阴暗','失误','错误','缺陷','不足','缺点','短板','问题','标题党','肤浅','敷衍','浪费','太监','水军','洗地','托','注水','标题'].forEach(function(w){NEGATIVE_WORDS[w]=1;});
+
+var STOPWORDS = {};
+['的','了','是','我','你','他','她','它','们','这','那','有','在','和','与','就','都','也','要','会','可以','能','不','没','很','非常','一个','一','个','把','被','让','给','对','到','从','向','比','更','最','还','又','但','而是','如果','因为','所以','虽然','然而','但是','不过','然后','接着','于是','啊','呀','吧','呢','吗','哦','嗯','哈','嘿','哇','哎','唉','这个','那个','什么','怎么','如何','为什么','哪','自己','别人','大家','我们','你们','他们','她们','它们','上','下','里','外','前','后','左','右','中','内','间','这里','那里','这样','那样','这么','那么','怎么样','多少','几','几个','所有','全部','有些','可能','应该','必须','需要','想要','觉得','认为','知道','看','说','想','做','去','来','回','出','进','过','起','用','为','还是','或者','而且','以及','还是','真的','其实','确实','当然','应该','只是','感觉','有点','一些','一种','一样','一直','已经','没有','不是','就是','只有','这个','那个'].forEach(function(w){STOPWORDS[w]=1;});
+
+var NICKNAMES_M = ['阳光小李','科技爱好者','进步青年','理性思考者','路人甲','专业测评员','严谨学者','热血青年','冷静分析','正能量满满','键盘侠','学习达人','真相追寻者','开心果','默默关注'];
+var NICKNAMES_F = ['快乐小鱼','静静聆听','暖心天使','心灵驿站','挑剔女王','普通读者','小清新','文静少女','萌萌哒','甜甜圈'];
+var LOCATIONS = ['广东深圳','北京朝阳','上海浦东','浙江杭州','江苏南京','四川成都','湖北武汉','福建厦门','山东济南','陕西西安','湖南长沙','天津和平','重庆渝北','云南昆明','辽宁沈阳','江西南昌','黑龙江哈尔滨','吉林长春','河南郑州','河北石家庄'];
+
+var COMMENTS_POOL = [
+  {content:'这篇文章写得真好，分析得很透彻，学到了很多知识！',sent:'positive'},
+  {content:'写得一般般吧，没有想象中的好，内容有点水。',sent:'negative'},
+  {content:'客观地说，这篇文章提供了一些有价值的数据和信息，但结论部分有待商榷。',sent:'neutral'},
+  {content:'太棒了！终于有人把这个话题讲清楚了，支持作者！',sent:'positive'},
+  {content:'感觉这篇文章有点敷衍，很多问题都没有讲透，失望。',sent:'negative'},
+  {content:'文章观点新颖，数据详实，是篇不错的研究报告，继续加油！',sent:'positive'},
+  {content:'路过看看，觉得还行吧，中规中矩的一篇文章。',sent:'neutral'},
+  {content:'太感动了！这篇文章说出了我的心声，作者真棒！',sent:'positive'},
+  {content:'分析得不错，但有些数据来源不够权威，建议核实后再引用。',sent:'neutral'},
+  {content:'写得很好！受益匪浅，期待更多这样的好文章！',sent:'positive'},
+  {content:'垃圾文章，浪费时间，一点用都没有！',sent:'negative'},
+  {content:'内容充实，观点明确，是篇值得一读的好文章，点赞！',sent:'positive'},
+  {content:'这个话题很有意思，但角度还不够全面，希望能看到更多视角的分析。',sent:'neutral'},
+  {content:'哈哈哈，笑死我了，这篇文章太有意思了！',sent:'positive'},
+  {content:'数据来源可靠，分析逻辑清晰，是篇严谨的好文章，支持！',sent:'positive'},
+  {content:'说实话，有点失望，标题党，内容太肤浅了。',sent:'negative'},
+  {content:'非常棒的文章！正能量满满，给人启发，赞一个！',sent:'positive'},
+  {content:'还行吧，能看，但不算是特别出彩，仁者见仁。',sent:'neutral'},
+  {content:'说得太对了！说出了我们年轻人的心声，必须支持！',sent:'positive'},
+  {content:'文章质量一般，有些观点过于片面，建议作者多角度思考。',sent:'neutral'},
+  {content:'支持！写得很有深度，比那些水文章强多了。',sent:'positive'},
+  {content:'看完之后觉得一般般，没有太大收获，可能期待太高了。',sent:'negative'},
+  {content:'作者很用心，数据收集得很全面，分析也到位。',sent:'positive'},
+  {content:'不太同意作者的观点，有些论据不够充分。',sent:'neutral'},
+  {content:'太差了！这种文章也能发？完全没有价值！',sent:'negative'},
+  {content:'不错不错，推荐给朋友看了，大家都很喜欢。',sent:'positive'},
+  {content:'内容中规中矩，没有太多新意，但也不算差。',sent:'neutral'},
+  {content:'终于看到一篇有深度的好文了，感谢作者的用心！',sent:'positive'},
+  {content:'失望，本来很期待的文章，结果很一般。',sent:'negative'},
+  {content:'分析角度独特，有些观点以前没想过，值得思考。',sent:'neutral'}
+];
+
+var urlN = 2, chartInstances = [], mode = 'single';
+var articleMap = {};  // comment_url -> {title, comment_id, comment_url, link}
+var currentSingleRequest = null;  // 当前单篇分析的请求参数，供 AI 优化复用
+var currentComments = [];         // 当前分析出的评论，供 AI 标注情感复用
+var LEXICON = {};                 // word -> entry，前后端统一词库
+var lexiconReady = false;         // 词库是否已加载
+var ChartOK = typeof Chart !== 'undefined';
+var _optimizedWordSentiments = {}; // {wordStr: "positive"|"negative"|"neutral"|""}, AI词的当前情感
+var _commentThemeMap = {};         // {commentIdx: ["抽卡","氪金",...]}, 评论→AI主题映射
+var _aiThemes = null;              // 缓存的 AI 分析 themes 数组
+
+/* ========== 工具函数 ========== */
+function randInt(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+function pick(arr) { return arr[randInt(0, arr.length - 1)]; }
+
+function shuffle(arr) {
+  var a = [];
+  for (var i = 0; i < arr.length; i++) a[i] = arr[i];
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = randInt(0, i);
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function pad2(n) { var s = '' + n; return s.length < 2 ? '0' + s : s; }
+function fmtDT(d) {
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' +
+    pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+}
+
+/* ========== 模拟数据 ========== */
+function genComments(url, seed) {
+  var n = randInt(18, 28);
+  var pool = shuffle(COMMENTS_POOL).slice(0, n);
+  var now = new Date();
+  var result = [];
+  for (var i = 0; i < pool.length; i++) {
+    var c = pool[i];
+    var h = randInt(7, 23), m = randInt(0, 59), dd = randInt(1, 3);
+    var dt = new Date(now.getTime() - dd * 86400000);
+    dt.setHours(h, m, randInt(0, 59));
+    result.push({
+      nickname: pick(NICKNAMES_M.concat(NICKNAMES_F)),
+      content: c.content,
+      like_count: randInt(1, c.sent === 'positive' ? 150 : c.sent === 'negative' ? 25 : 60),
+      publish_time: fmtDT(dt),
+      ip_location: pick(LOCATIONS),
+      sentiment: c.sent,
+      sentiment_score: +(c.sent === 'positive' ? (0.6 + Math.random() * 0.35) : c.sent === 'negative' ? (0.1 + Math.random() * 0.28) : (0.38 + Math.random() * 0.22)).toFixed(4)
+    });
+  }
+  return result;
+}
+
+/* ========== 后端接口 ========== */
+function toPairs(topWords) {
+  var out = [];
+  if (!topWords) return out;
+  for (var i = 0; i < topWords.length; i++) {
+    var w = topWords[i];
+    if (Array.isArray(w)) out.push([w[0], w[1]]);
+    else out.push([w.word, w.count]);
+  }
+  return out;
+}
+
+function normalizeComments(raw) {
+  var out = [];
+  for (var i = 0; i < raw.length; i++) {
+    var c = raw[i];
+    var sent = classifySentiment(c.content || '');
+    out.push({
+      nickname: c.nickname || '匿名',
+      content: c.content || '',
+      like_count: (c.like_count != null) ? c.like_count : (c.like_num || 0),
+      publish_time: c.publish_time || c.create_time || '',
+      ip_location: c.ip_location || '',
+      sentiment: sent.sentiment,
+      sentiment_score: sent.sentiment_score,
+      user_comment_cnt: c.user_comment_cnt || 0,
+      tags: c.tags || {}
+    });
+  }
+  return out;
+}
+
+/* ========== 词库管理 ========== */
+function buildLexiconFromEntries(entries) {
+  LEXICON = {};
+  if (!entries) return;
+  for (var i = 0; i < entries.length; i++) {
+    var e = entries[i];
+    if (e && e.word) LEXICON[e.word] = e;
+  }
+}
+
+function buildSeedLexicon() {
+  // 离线兜底：用页面内原硬编码数组构造种子词库
+  var entries = [];
+  function push(word, sentiment, isStopword) {
+    entries.push({
+      word: word,
+      sentiment: sentiment,
+      category: '',
+      is_stopword: !!isStopword,
+      enabled: true,
+      source: 'seed',
+      created_at: '',
+      updated_at: ''
+    });
+  }
+  for (var w in POSITIVE_WORDS) push(w, 'positive', false);
+  for (var w in NEGATIVE_WORDS) push(w, 'negative', false);
+  for (var w in STOPWORDS) push(w, null, true);
+  return entries;
+}
+
+function loadLexicon() {
+  return fetch('/api/lexicon')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data.success) {
+        buildLexiconFromEntries(data.lexicon);
+        try { localStorage.setItem('lexiconBackup', JSON.stringify(data.lexicon)); } catch(e) {}
+      } else {
+        throw new Error(data.message);
+      }
+    })
+    .catch(function(e) {
+      var backup = null;
+      try { backup = JSON.parse(localStorage.getItem('lexiconBackup') || 'null'); } catch(e) {}
+      if (backup && backup.length) {
+        buildLexiconFromEntries(backup);
+      } else {
+        buildLexiconFromEntries(buildSeedLexicon());
+      }
+      console.warn('词库加载失败，使用本地备份/种子', e);
+    });
+}
+
+function ensureLexicon() {
+  if (lexiconReady) return Promise.resolve();
+  return loadLexicon().then(function() { lexiconReady = true; });
+}
+
+function saveLexiconToBackend(entries, callback) {
+  fetch('/api/lexicon', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ lexicon: entries })
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (data.success) {
+      buildLexiconFromEntries(data.lexicon);
+      try { localStorage.setItem('lexiconBackup', JSON.stringify(data.lexicon)); } catch(e) {}
+      if (callback) callback(null, data.lexicon);
+    } else {
+      throw new Error(data.message);
+    }
+  }).catch(function(e) {
+    if (callback) callback(e);
+  });
+}
+
+function batchUpdateLexicon(entries, source, callback) {
+  fetch('/api/lexicon/batch', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ entries: entries, source: source || 'manual' })
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (data.success) {
+      buildLexiconFromEntries(data.lexicon);
+      try { localStorage.setItem('lexiconBackup', JSON.stringify(data.lexicon)); } catch(e) {}
+      if (callback) callback(null, data.lexicon);
+    } else {
+      throw new Error(data.message);
+    }
+  }).catch(function(e) {
+    if (callback) callback(e);
+  });
+}
+
+function deleteLexiconWords(words, callback) {
+  fetch('/api/lexicon/delete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ words: words })
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (data.success) {
+      buildLexiconFromEntries(data.lexicon);
+      try { localStorage.setItem('lexiconBackup', JSON.stringify(data.lexicon)); } catch(e) {}
+      if (callback) callback(null, data.lexicon);
+    } else {
+      throw new Error(data.message);
+    }
+  }).catch(function(e) {
+    if (callback) callback(e);
+  });
+}
+
+function getLexiconEntries() {
+  var entries = [];
+  for (var w in LEXICON) entries.push(LEXICON[w]);
+  return entries;
+}
+
+function lexiconEntryToString(entry) {
+  return JSON.stringify(entry);
+}
+
+function lexiconSentimentLabel(sentiment) {
+  if (sentiment === 'positive') return '正面';
+  if (sentiment === 'negative') return '负面';
+  if (sentiment === 'neutral') return '中性';
+  return '未标注';
+}
+
+function isLexiconStopword(word) {
+  var e = LEXICON[word];
+  return e && e.enabled && e.is_stopword;
+}
+
+function getWordSentiment(word) {
+  var e = LEXICON[word];
+  if (e && e.enabled && !e.is_stopword) return e.sentiment || '';
+  return '';
+}
+
+/* ========== 词库管理 UI ========== */
+var lexiconModalFilter = 'all';
+var lexiconModalSearch = '';
+
+function openLexiconModal() {
+  document.getElementById('lexiconModal').classList.add('show');
+  renderLexiconTable();
+}
+
+function closeLexiconModal() {
+  document.getElementById('lexiconModal').classList.remove('show');
+  document.getElementById('lexiconSubpanel').innerHTML = '';
+}
+
+function renderLexiconTable() {
+  var wrap = document.getElementById('lexiconTableWrap');
+  var filter = document.getElementById('lexFilter').value;
+  var search = (document.getElementById('lexSearch').value || '').trim().toLowerCase();
+  var entries = getLexiconEntries();
+  entries.sort(function(a, b) { return (a.word || '').localeCompare(b.word || ''); });
+
+  var filtered = [];
+  for (var i = 0; i < entries.length; i++) {
+    var e = entries[i];
+    if (!e) continue;
+    if (filter === 'enabled' && !e.enabled) continue;
+    if (filter === 'disabled' && e.enabled) continue;
+    if (filter === 'positive' && e.sentiment !== 'positive') continue;
+    if (filter === 'negative' && e.sentiment !== 'negative') continue;
+    if (filter === 'neutral' && e.sentiment !== 'neutral') continue;
+    if (filter === 'unlabeled' && e.sentiment) continue;
+    if (filter === 'stopword' && !e.is_stopword) continue;
+    if (search) {
+      var hay = (e.word + ' ' + (e.category || '')).toLowerCase();
+      if (hay.indexOf(search) === -1) continue;
+    }
+    filtered.push(e);
+  }
+
+  document.getElementById('lexCount').textContent = '共 ' + filtered.length + ' / ' + entries.length + ' 条';
+
+  if (!filtered.length) {
+    wrap.innerHTML = '<div class="lex-empty">暂无匹配词条</div>';
+    return;
+  }
+
+  var rows = '';
+  for (var i = 0; i < filtered.length; i++) {
+    var e = filtered[i];
+    rows += '<tr>' +
+      '<td>' + escapeHtml(e.word) + '</td>' +
+      '<td><select onchange="updateLexiconEntry(\'' + escapeHtml(e.word).replace(/'/g, "\\'") + '\', \'sentiment\', this.value)">' +
+        '<option value=""' + (e.sentiment ? '' : ' selected') + '>未标注</option>' +
+        '<option value="positive"' + (e.sentiment === 'positive' ? ' selected' : '') + '>正面</option>' +
+        '<option value="negative"' + (e.sentiment === 'negative' ? ' selected' : '') + '>负面</option>' +
+        '<option value="neutral"' + (e.sentiment === 'neutral' ? ' selected' : '') + '>中性</option>' +
+      '</select></td>' +
+      '<td><input type="text" value="' + escapeHtml(e.category || '') + '" style="width:100px;font-size:13px;padding:4px 6px;border:1px solid #ddd;border-radius:6px" onchange="updateLexiconEntry(\'' + escapeHtml(e.word).replace(/'/g, "\\'") + '\', \'category\', this.value)"></td>' +
+      '<td style="text-align:center"><input type="checkbox"' + (e.enabled ? ' checked' : '') + ' onchange="updateLexiconEntry(\'' + escapeHtml(e.word).replace(/'/g, "\\'") + '\', \'enabled\', this.checked)"></td>' +
+      '<td style="text-align:center"><input type="checkbox"' + (e.is_stopword ? ' checked' : '') + ' onchange="updateLexiconEntry(\'' + escapeHtml(e.word).replace(/'/g, "\\'") + '\', \'is_stopword\', this.checked)"></td>' +
+      '<td><button class="btn-sm btn-rm" onclick="deleteLexiconEntry(\'' + escapeHtml(e.word).replace(/'/g, "\\'") + '\')">删除</button></td>' +
+    '</tr>';
+  }
+
+  wrap.innerHTML = '<div class="table-wrap"><table class="data-table lex-table"><thead><tr><th>词</th><th>情感</th><th>类别</th><th>启用</th><th>停用词</th><th>操作</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+
+function escapeHtml(text) {
+  var div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function updateLexiconEntry(word, field, value) {
+  var entry = LEXICON[word];
+  if (!entry) return;
+  var update = { word: word };
+  update[field] = value;
+  batchUpdateLexicon([update], 'manual', function(err) {
+    if (err) { alert('保存失败：' + err.message); renderLexiconTable(); }
+  });
+}
+
+function deleteLexiconEntry(word) {
+  if (!confirm('确定删除「' + word + '」吗？')) return;
+  deleteLexiconWords([word], function(err) {
+    if (err) alert('删除失败：' + err.message);
+    else renderLexiconTable();
+  });
+}
+
+function addLexiconEntry() {
+  var input = document.getElementById('lexNewWord');
+  var word = (input.value || '').trim();
+  if (!word) { alert('请输入词'); return; }
+  var sentiment = document.getElementById('lexNewSentiment').value || null;
+  var isStopword = document.getElementById('lexNewStopword').checked;
+  batchUpdateLexicon([{
+    word: word,
+    sentiment: sentiment,
+    is_stopword: isStopword,
+    enabled: true
+  }], 'manual', function(err) {
+    if (err) { alert('添加失败：' + err.message); return; }
+    input.value = '';
+    document.getElementById('lexNewSentiment').value = '';
+    document.getElementById('lexNewStopword').checked = false;
+    renderLexiconTable();
+  });
+}
+
+function exportLexicon() {
+  var data = JSON.stringify(getLexiconEntries(), null, 2);
+  var blob = new Blob([data], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'lexicon_' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function resetLexicon() {
+  if (!confirm('确定重置为种子词库吗？当前所有自定义修改将丢失。')) return;
+  saveLexiconToBackend(buildSeedLexicon(), function(err) {
+    if (err) alert('重置失败：' + err.message);
+    else renderLexiconTable();
+  });
+}
+
+function importAiWordsToLexicon() {
+  var words = window._optimizedWords || [];
+  if (!words.length) { alert('暂无 AI 分词结果，请先点击「开始 AI 分词优化」'); return; }
+  var sub = document.getElementById('lexiconSubpanel');
+  var html = '<div class="lex-subpanel"><h4>导入 AI 词到词库</h4><div style="display:flex;flex-direction:column;gap:8px;margin:10px 0" id="aiLexImportList">';
+  for (var i = 0; i < words.length; i++) {
+    var w = words[i];
+    var wordStr = typeof w === 'string' ? w : (w.word || '');
+    var cat = typeof w === 'object' ? (w.category || '') : '';
+    html += '<label style="font-size:14px"><input type="checkbox" class="ai-lex-cb" data-word="' + escapeHtml(wordStr) + '" data-category="' + escapeHtml(cat) + '" checked> ' + escapeHtml(wordStr) + (cat ? ' (' + escapeHtml(cat) + ')' : '') + '</label>';
+  }
+  html += '</div><div style="display:flex;gap:10px"><button class="btn-sm btn-add" onclick="confirmImportAiWords()">确认导入</button><button class="btn-sm btn-rm" onclick="document.getElementById(\'lexiconSubpanel\').innerHTML=\'\'">取消</button></div></div>';
+  sub.innerHTML = html;
+}
+
+function confirmImportAiWords() {
+  var cbs = document.querySelectorAll('.ai-lex-cb');
+  var entries = [];
+  for (var i = 0; i < cbs.length; i++) {
+    if (cbs[i].checked) {
+      entries.push({
+        word: cbs[i].getAttribute('data-word'),
+        category: cbs[i].getAttribute('data-category') || '',
+        sentiment: null,
+        is_stopword: false,
+        enabled: true
+      });
+    }
+  }
+  if (!entries.length) { alert('请先勾选要导入的词'); return; }
+  batchUpdateLexicon(entries, 'ai-optimize', function(err) {
+    if (err) { alert('导入失败：' + err.message); return; }
+    document.getElementById('lexiconSubpanel').innerHTML = '';
+    renderLexiconTable();
+  });
+}
+
+function runAiLabelSentiment() {
+  var words = [];
+  var entries = getLexiconEntries();
+  for (var i = 0; i < entries.length; i++) {
+    var e = entries[i];
+    if (e.enabled && !e.is_stopword && !e.sentiment) words.push(e.word);
+  }
+  if (!words.length) { alert('没有需要标注情感的词（仅对已启用、非停用词、未标注情感的词生效）'); return; }
+  if (!currentComments.length && !currentSingleRequest) { alert('请先分析一篇文章，AI 需要评论上下文'); return; }
+
+  var sub = document.getElementById('lexiconSubpanel');
+  sub.innerHTML = '<div class="lex-subpanel"><p>AI 正在分析 ' + words.length + ' 个词的情感倾向，请稍候...</p></div>';
+
+  var body = { words: words };
+  if (currentComments.length) {
+    body.comments = currentComments.slice(0, 80).map(function(c) {
+      return { content: c.content, like_count: c.like_count };
+    });
+  } else if (currentSingleRequest) {
+    body.url = currentSingleRequest.url;
+    body.comment_id = currentSingleRequest.comment_id;
+    body.title = currentSingleRequest.title;
+  }
+
+  fetch('/api/lexicon/suggest-sentiment', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (!data.success) throw new Error(data.message);
+    renderAiSentimentSuggestions(data.suggestions.labels || {});
+  }).catch(function(e) {
+    sub.innerHTML = '<div class="lex-subpanel" style="color:red">AI 标注失败：' + (e.message || e) + '</div>';
+  });
+}
+
+function renderAiSentimentSuggestions(labels) {
+  var sub = document.getElementById('lexiconSubpanel');
+  var keys = Object.keys(labels);
+  if (!keys.length) {
+    sub.innerHTML = '<div class="lex-subpanel">AI 没有返回可确认的情感标签。</div>';
+    return;
+  }
+  var html = '<div class="lex-subpanel"><h4>AI 情感标注建议</h4><div style="display:flex;flex-direction:column;gap:8px;margin:10px 0" id="aiSentimentSuggestList">';
+  for (var i = 0; i < keys.length; i++) {
+    var w = keys[i];
+    var sent = labels[w];
+    html += '<label style="font-size:14px"><input type="checkbox" class="ai-sent-cb" data-word="' + escapeHtml(w) + '" data-sentiment="' + escapeHtml(sent) + '" checked> ' + escapeHtml(w) + ' -> ' + escapeHtml(lexiconSentimentLabel(sent)) + '</label>';
+  }
+  html += '</div><div style="display:flex;gap:10px"><button class="btn-sm btn-add" onclick="confirmAiSentimentSuggestions()">确认并保存</button><button class="btn-sm btn-rm" onclick="document.getElementById(\'lexiconSubpanel\').innerHTML=\'\'">取消</button></div></div>';
+  sub.innerHTML = html;
+}
+
+function confirmAiSentimentSuggestions() {
+  var cbs = document.querySelectorAll('.ai-sent-cb');
+  var entries = [];
+  for (var i = 0; i < cbs.length; i++) {
+    if (cbs[i].checked) {
+      entries.push({
+        word: cbs[i].getAttribute('data-word'),
+        sentiment: cbs[i].getAttribute('data-sentiment')
+      });
+    }
+  }
+  if (!entries.length) { document.getElementById('lexiconSubpanel').innerHTML = ''; return; }
+  batchUpdateLexicon(entries, 'ai-suggest', function(err) {
+    if (err) { alert('保存失败：' + err.message); return; }
+    document.getElementById('lexiconSubpanel').innerHTML = '';
+    renderLexiconTable();
+  });
+}
+
+function fetchComments(url, comment_id, title) {
+  var body = { url: url };
+  if (comment_id) body.comment_id = comment_id;
+  if (title) body.title = title;
+  return fetch('/api/comments', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(resp) {
+    return resp.json().then(function(data) {
+      if (!resp.ok || !data.success) {
+        throw new Error((data && data.message) || ('请求失败 HTTP ' + resp.status));
+      }
+      return data;
+    });
+  });
+}
+
+function doLogin() {
+  var btn = document.getElementById('loginBtn');
+  var status = document.getElementById('loginStatus');
+  btn.disabled = true;
+  status.style.color = '#666';
+  status.textContent = '正在弹出浏览器，请在浏览器中扫码登录（最长等待 2 分钟）…';
+  fetch('/api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({})
+  }).then(function(resp) {
+    return resp.json().then(function(data) { return { ok: resp.ok, data: data }; });
+  }).then(function(r) {
+    btn.disabled = false;
+    if (r.ok && r.data.success) {
+      status.style.color = '#27ae60';
+      status.textContent = '✓ ' + r.data.message;
+      var logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) logoutBtn.style.display = 'inline-block';
+      loadArticles();
+    } else {
+      status.style.color = '#e74c3c';
+      status.textContent = '✗ ' + ((r.data && r.data.message) || '登录失败');
+    }
+  }).catch(function(e) {
+    btn.disabled = false;
+    status.style.color = '#e74c3c';
+    status.textContent = '✗ 请求失败：' + (e.message || e);
+  });
+}
+
+function refreshLoginStatus() {
+  fetch('/api/login-status').then(function(resp) {
+    return resp.json();
+  }).then(function(data) {
+    var status = document.getElementById('loginStatus');
+    var logoutBtn = document.getElementById('logoutBtn');
+    if (data.logged_in) {
+      status.style.color = '#27ae60';
+      status.textContent = '✓ 已登录公众号后台';
+      if (logoutBtn) logoutBtn.style.display = 'inline-block';
+      loadArticles();
+    } else {
+      status.style.color = '#666';
+      status.textContent = '未登录';
+      if (logoutBtn) logoutBtn.style.display = 'none';
+    }
+  }).catch(function() {});
+}
+
+function doLogout() {
+  var btn = document.getElementById('logoutBtn');
+  var status = document.getElementById('loginStatus');
+  if (!confirm('确定要退出登录并清除本地保存的公众号后台登录态吗？')) return;
+  btn.disabled = true;
+  fetch('/api/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' } })
+    .then(function(resp) { return resp.json(); })
+    .then(function(data) {
+      btn.disabled = false;
+      status.style.color = '#666';
+      status.textContent = data.success ? '已退出登录' : ('退出失败：' + (data.message || ''));
+      btn.style.display = 'none';
+      // 清空文章列表
+      var sel = document.getElementById('articleSelect');
+      if (sel) sel.innerHTML = '<option value="">-- 请先登录公众号后台 --</option>';
+    })
+    .catch(function(e) {
+      btn.disabled = false;
+      status.style.color = '#e74c3c';
+      status.textContent = '退出请求失败：' + (e.message || e);
+    });
+}
+
+function parseCommentUrl(val) {
+  val = (val || '').trim();
+  if (!val) return;
+  // 支持直接粘贴 comment_id 数字串
+  if (/^\d+$/.test(val)) {
+    document.getElementById('singleCommentId').value = val;
+    return;
+  }
+  // 支持粘贴完整的 misc/appmsgcomment URL，从中提取 comment_id 并回填主 URL 框
+  var m = val.match(/[?&]comment_id=(\d+)/);
+  if (m) {
+    document.getElementById('singleCommentId').value = m[1];
+  }
+  if (/^https?:\/\/mp\.weixin\.qq\.com\/misc\/appmsgcomment/.test(val)) {
+    document.getElementById('singleUrl').value = val;
+  }
+}
+
+function loadArticles() {
+  var sel = document.getElementById('articleSelect');
+  var btn = document.getElementById('refreshArticlesBtn');
+  if (!sel || !btn) return;
+  btn.disabled = true;
+  sel.innerHTML = '<option value="">正在读取文章列表…</option>';
+  articleMap = {};
+  fetch('/api/articles')
+    .then(function(resp) { return resp.json().then(function(data) { return { ok: resp.ok, data: data }; }); })
+    .then(function(r) {
+      btn.disabled = false;
+      if (r.ok && r.data.success && r.data.articles && r.data.articles.length) {
+        sel.innerHTML = '<option value="">-- 请选择一篇文章 --</option>';
+        for (var i = 0; i < r.data.articles.length; i++) {
+          var a = r.data.articles[i];
+          var opt = document.createElement('option');
+          var hasCommentUrl = !!(a.comment_url && a.comment_url.indexOf('misc/appmsgcomment') !== -1);
+          opt.value = hasCommentUrl ? a.comment_url : '';
+          opt.textContent = a.title + ' (' + (a.create_time || '未知时间') + ')' + (hasCommentUrl ? '' : '（无留言管理页链接）');
+          if (!hasCommentUrl) opt.disabled = true;
+          if (a.comment_id) opt.setAttribute('data-comment-id', a.comment_id);
+          if (a.comment_url) opt.setAttribute('data-comment-url', a.comment_url);
+          sel.appendChild(opt);
+          if (hasCommentUrl) {
+            articleMap[opt.value] = {
+              title: a.title,
+              comment_id: a.comment_id || '',
+              comment_url: a.comment_url || '',
+              link: a.link || ''
+            };
+          }
+        }
+      } else {
+        sel.innerHTML = '<option value="">' + ((r.data && r.data.message) || '暂无文章') + '</option>';
+      }
+    })
+    .catch(function(e) {
+      btn.disabled = false;
+      sel.innerHTML = '<option value="">读取失败：' + (e.message || e) + '</option>';
+    });
+}
+
+function selectArticle(sel) {
+  var urlInput = document.getElementById('singleUrl');
+  var cidInput = document.getElementById('singleCommentId');
+  var commentUrlInput = document.getElementById('singleCommentUrl');
+  var url = sel.value;
+  cidInput.value = '';
+  commentUrlInput.value = '';
+  if (url && articleMap[url]) {
+    var a = articleMap[url];
+    if (a.comment_url && a.comment_url.indexOf('misc/appmsgcomment') !== -1) {
+      urlInput.value = a.comment_url;
+      cidInput.value = a.comment_id || '';
+    } else {
+      urlInput.value = '';
+      showErr('该文章未获取到留言管理页链接，请手动粘贴链接或 comment_id');
+    }
+  } else {
+    urlInput.value = '';
+  }
+}
+
+/* ========== 分析 ========== */
+function analyzeSentiment(comments) {
+  var pos = 0, neu = 0, neg = 0, total = comments.length, scoreSum = 0;
+  for (var i = 0; i < comments.length; i++) {
+    var c = comments[i];
+    if (c.sentiment === 'positive') pos++;
+    else if (c.sentiment === 'negative') neg++;
+    else neu++;
+    scoreSum += c.sentiment_score;
+  }
+  return { positive: pos, neutral: neu, negative: neg, total: total, avgScore: +(scoreSum / total).toFixed(4) };
+}
+
+function segmentWord(text) {
+  var chars = text.replace(/[^\u4e00-\u9fa5]/g, '');
+  var words = [];
+  for (var n = 4; n >= 2; n--) {
+    for (var i = 0; i <= chars.length - n; i++) {
+      words.push(chars.substr(i, n));
+    }
+  }
+  return words;
+}
+
+function _hasNegation(before) {
+  // before \u662f\u5339\u914d\u8bcd\u524d\u9762\u7684\u51e0\u4e2a\u5b57\u7b26
+  return /(\u4e0d|\u6ca1|\u522b|\u672a|\u65e0|\u975e|\u4e0d\u8981|\u6ca1\u6709|\u4ece\u4e0d|\u4e00\u70b9\u90fd\u4e0d|\u4e0d\u592a|\u4e0d\u600e\u4e48|\u5e76\u975e|\u51b3\u4e0d|\u4ece\u672a)$/.test(before);
+}
+
+function classifySentiment(text) {
+  // 基于词库 LEXICON 对单条评论做情感分类，带简单否定处理
+  text = (text || '').toString();
+  if (!text) return { sentiment: 'neutral', sentiment_score: 0.5 };
+
+  var candidates = segmentWord(text);
+  // 同时加入单字，捕获 好/棒/差/烂 等
+  var chars = text.replace(/[^一-龥]/g, '');
+  for (var i = 0; i < chars.length; i++) candidates.push(chars[i]);
+
+  var pos = 0, neg = 0;
+  for (var i = 0; i < candidates.length; i++) {
+    var w = candidates[i];
+    var entry = LEXICON[w];
+    if (!entry || !entry.enabled || entry.is_stopword) continue;
+    var isPos = entry.sentiment === 'positive';
+    var isNeg = entry.sentiment === 'negative';
+    if (!isPos && !isNeg) continue;
+
+    var idx = text.indexOf(w);
+    var before = idx > 0 ? text.slice(Math.max(0, idx - 5), idx) : '';
+    var negated = _hasNegation(before);
+
+    if (isPos) {
+      if (negated) neg++;
+      else pos++;
+    } else if (isNeg) {
+      if (negated) pos++;
+      else neg++;
+    }
+  }
+
+  var sentiment, score;
+  if (pos > neg) {
+    sentiment = 'positive';
+    score = 0.55 + Math.min(0.45, (pos - neg) * 0.05);
+  } else if (neg > pos) {
+    sentiment = 'negative';
+    score = 0.45 - Math.min(0.45, (neg - pos) * 0.05);
+  } else {
+    sentiment = 'neutral';
+    score = 0.5;
+  }
+  return { sentiment: sentiment, sentiment_score: +(score.toFixed(4)) };
+}
+
+function extractWordFreq(comments, topN) {
+  var counter = {};
+  for (var i = 0; i < comments.length; i++) {
+    var words = segmentWord(comments[i].content);
+    for (var j = 0; j < words.length; j++) {
+      var w = words[j];
+      if (w.length >= 2 && !isLexiconStopword(w) && !/\d/.test(w)) {
+        counter[w] = (counter[w] || 0) + 1;
+      }
+    }
+  }
+  var entries = [];
+  for (var k in counter) {
+    if (counter[k] > 1) entries.push([k, counter[k]]);
+  }
+  entries.sort(function(a, b) { return b[1] - a[1]; });
+  return entries.slice(0, topN);
+}
+
+function extractSentimentWords(comments, topN) {
+  var buckets = { positive: {}, neutral: {}, negative: {} };
+  for (var i = 0; i < comments.length; i++) {
+    var c = comments[i];
+    var words = segmentWord(c.content);
+    for (var j = 0; j < words.length; j++) {
+      var w = words[j];
+      if (w.length < 2 || isLexiconStopword(w)) continue;
+      // 优先使用词库中该词的情感标注；没有则按评论整体情感归类
+      var sent = getWordSentiment(w);
+      if (!sent) sent = c.sentiment || 'neutral';
+      if (sent !== 'positive' && sent !== 'negative') sent = 'neutral';
+      buckets[sent][w] = (buckets[sent][w] || 0) + 1;
+    }
+  }
+  var result = {};
+  var sentiments = ['positive', 'neutral', 'negative'];
+  for (var s = 0; s < sentiments.length; s++) {
+    var sent = sentiments[s];
+    var entries = [];
+    for (var k in buckets[sent]) entries.push([k, buckets[sent][k]]);
+    entries.sort(function(a, b) { return b[1] - a[1]; });
+    result[sent] = entries.slice(0, topN);
+  }
+  return result;
+}
+
+function getLocDist(comments) {
+  var d = {};
+  for (var i = 0; i < comments.length; i++) {
+    var parts = comments[i].ip_location.split(/\s/);
+    var p = parts[0];
+    d[p] = (d[p] || 0) + 1;
+  }
+  var entries = [];
+  for (var k in d) entries.push([k, d[k]]);
+  entries.sort(function(a, b) { return b[1] - a[1]; });
+  return entries.slice(0, 10);
+}
+
+function getDesc(sd) {
+  var t = sd.total;
+  if (!t) return '暂无数据';
+  var pr = (sd.positive / t * 100).toFixed(1);
+  var nr = (sd.negative / t * 100).toFixed(1);
+  var overall = sd.avgScore >= 0.65 ? '整体情感非常积极' : sd.avgScore >= 0.55 ? '整体情感较为积极' : sd.avgScore >= 0.42 ? '整体情感偏中性' : sd.avgScore >= 0.32 ? '整体情感较为消极' : '整体情感非常消极';
+  var hl = [];
+  if (sd.positive / t > 0.5) hl.push('正面评论占主导（' + pr + '%）');
+  if (sd.negative / t > 0.25) hl.push('负面评论较多（' + nr + '%），需关注');
+  if (sd.neutral / t > 0.4) hl.push('中性评论较多（' + (sd.neutral / t * 100).toFixed(1) + '%）');
+  return overall + '。' + (hl.length ? hl.join('。') + '。' : '');
+}
+
+/* ========== 可视化 ========== */
+function destroyCharts() {
+  for (var i = 0; i < chartInstances.length; i++) {
+    var inst = chartInstances[i];
+    try {
+      if (inst && typeof inst.destroy === 'function') inst.destroy();
+      else if (inst && typeof inst.dispose === 'function') inst.dispose();
+    } catch(e) {}
+  }
+  chartInstances = [];
+}
+function mkChart(id, config) {
+  var el = document.getElementById(id);
+  if (!el || !ChartOK) return null;
+  try {
+    var c = new Chart(el, config);
+    chartInstances.push(c);
+    return c;
+  } catch(e) {
+    console.warn('Chart error:', e);
+    return null;
+  }
+}
+function pieChart(id, dist) {
+  return mkChart(id, {
+    type: 'doughnut',
+    data: {
+      labels: ['正面', '中性', '负面'],
+      datasets: [{
+        data: [dist.positive, dist.neutral, dist.negative],
+        backgroundColor: ['#2ecc71', '#3498db', '#e74c3c'],
+        borderWidth: 2,
+        borderColor: '#fff'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        title: { display: true, text: '情感分布', font: { size: 16, weight: 'bold' } },
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+}
+function barChart(id, words, title) {
+  var labels = [], data = [];
+  for (var i = 0; i < words.length; i++) { labels.push(words[i][0]); data.push(words[i][1]); }
+  return mkChart(id, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: '出现次数',
+        data: data,
+        backgroundColor: 'rgba(102,126,234,0.7)',
+        borderColor: '#667eea',
+        borderWidth: 1
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      plugins: {
+        title: { display: true, text: title || '高频词汇 Top 15', font: { size: 16, weight: 'bold' } },
+        legend: { display: false }
+      },
+      scales: {
+        x: { beginAtZero: true },
+        y: { grid: { display: false } }
+      }
+    }
+  });
+}
+function locChart(id, locs) {
+  var labels = [], data = [];
+  for (var i = 0; i < locs.length; i++) { labels.push(locs[i][0]); data.push(locs[i][1]); }
+  return mkChart(id, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: '评论数',
+        data: data,
+        backgroundColor: 'rgba(46,204,113,0.7)',
+        borderColor: '#2ecc71',
+        borderWidth: 1
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      plugins: {
+        title: { display: true, text: '用户地域分布 Top 10', font: { size: 14, weight: 'bold' } },
+        legend: { display: false }
+      },
+      scales: {
+        x: { beginAtZero: true },
+        y: { grid: { display: false } }
+      }
+    }
+  });
+}
+function trendChart(id, articles) {
+  var labels = [], posData = [], neuData = [], negData = [];
+  for (var i = 0; i < articles.length; i++) {
+    labels.push('文章' + articles[i].index);
+    posData.push(articles[i].positive_count);
+    neuData.push(articles[i].neutral_count);
+    negData.push(articles[i].negative_count);
+  }
+  return mkChart(id, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [
+        { label: '正面', data: posData, borderColor: '#2ecc71', backgroundColor: 'rgba(46,204,113,.15)', fill: true, tension: 0.3 },
+        { label: '中性', data: neuData, borderColor: '#3498db', backgroundColor: 'rgba(52,152,219,.15)', fill: true, tension: 0.3 },
+        { label: '负面', data: negData, borderColor: '#e74c3c', backgroundColor: 'rgba(231,76,60,.15)', fill: true, tension: 0.3 }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        title: { display: true, text: '多篇文章情感趋势', font: { size: 16, weight: 'bold' } }
+      },
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+}
+function scoreLineChart(id, articles) {
+  var labels = [], scores = [];
+  for (var i = 0; i < articles.length; i++) {
+    labels.push('文章' + articles[i].index);
+    scores.push(articles[i].average_score);
+  }
+  return mkChart(id, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: '平均情感分数',
+        data: scores,
+        borderColor: '#9b59b6',
+        backgroundColor: 'rgba(155,89,182,.15)',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 6,
+        pointBackgroundColor: '#9b59b6'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        title: { display: true, text: '情感分数趋势', font: { size: 16, weight: 'bold' } }
+      },
+      scales: { y: { min: 0, max: 1 } }
+    }
+  });
+}
+
+/* ========== 词云（ECharts 优先，DOM 兜底） ========== */
+function renderWordCloud(containerId, words) {
+  var el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = '';
+  if (!words || !words.length) {
+    el.innerHTML = '<span style="color:#999">暂无可用于生成词云的词语</span>';
+    return;
+  }
+
+  // 优先使用 ECharts 词云
+  if (typeof echarts !== 'undefined' && echarts.init) {
+    el.style.height = '340px';
+    var chart = echarts.init(el);
+    chartInstances.push(chart);
+    var palette = ['#667eea','#764ba2','#2ecc71','#3498db','#e74c3c','#e67e22','#1abc9c','#9b59b6','#f39c12','#16a085'];
+    var data = [];
+    for (var i = 0; i < words.length; i++) {
+      data.push({ name: words[i][0], value: words[i][1] });
+    }
+    chart.setOption({
+      tooltip: { show: true },
+      series: [{
+        type: 'wordCloud',
+        shape: 'circle',
+        left: 'center',
+        top: 'center',
+        width: '95%',
+        height: '95%',
+        sizeRange: [14, 60],
+        rotationRange: [-45, 45],
+        gridSize: 8,
+        drawOutOfBound: false,
+        textStyle: {
+          fontWeight: 'bold',
+          color: function() { return palette[Math.floor(Math.random() * palette.length)]; }
+        },
+        emphasis: { focus: 'self' },
+        data: data
+      }]
+    });
+    window.addEventListener('resize', function() { try { chart.resize(); } catch(e) {} });
+    return;
+  }
+
+  // 兜底：DOM 词云
+  var maxCount = words[0] ? words[0][1] : 1;
+  var colors = ['#667eea','#764ba2','#2ecc71','#3498db','#e74c3c','#e67e22','#1abc9c','#9b59b6','#f39c12','#16a085','#c0392b','#2980b9','#27ae60','#8e44ad','#d35400'];
+  for (var i = 0; i < words.length; i++) {
+    var word = words[i][0], count = words[i][1];
+    var ratio = count / maxCount;
+    var size = 14 + ratio * 36;
+    var span = document.createElement('span');
+    span.className = 'wc-word';
+    span.textContent = word;
+    span.style.fontSize = size + 'px';
+    span.style.color = colors[i % colors.length];
+    span.style.fontWeight = ratio > 0.5 ? 'bold' : 'normal';
+    span.style.opacity = 0.7 + ratio * 0.3;
+    span.title = word + ': ' + count + '次';
+    el.appendChild(span);
+  }
+}
+
+/* ========== 渲染结果（单文章） ========== */
+function renderSingle(comments, topWordsArg, article) {
+  destroyCharts();
+  window._aiThemes = null;
+  window._commentThemeMap = {};
+  window._optimizedWordSentiments = {};
+  var sd = analyzeSentiment(comments);
+  var topWords = (topWordsArg && topWordsArg.length) ? topWordsArg : extractWordFreq(comments, 30);
+  var sentWords = extractSentimentWords(comments, 10);
+  var locDist = getLocDist(comments);
+  var desc = getDesc(sd);
+  var totalLikes = 0;
+  for (var i = 0; i < comments.length; i++) totalLikes += comments[i].like_count;
+  var topLoc = locDist.length ? locDist[0][0] + ' (' + locDist[0][1] + ')' : '-';
+  var articleBox = (article && article.title)
+    ? '<div class="desc-box"><h3>&#128196; ' + article.title + '</h3><p class="meta">抓取到评论 <strong>' + sd.total + '</strong> 条' + (article.nickname ? '　|　公众号 <strong>' + article.nickname + '</strong>' : '') + '</p></div>'
+    : '';
+
+  var topWordsHtml = '';
+  for (var i = 0; i < topWords.length; i++) {
+    var sentClass = getWordSentiment(topWords[i][0]);
+    topWordsHtml += '<span class="word-tag' + (sentClass ? ' ' + sentClass : '') + '">' + topWords[i][0] + ' (' + topWords[i][1] + ')</span>';
+  }
+
+  var posHtml = '', neuHtml = '', negHtml = '';
+  for (var i = 0; i < sentWords.positive.length; i++) posHtml += '<span class="word-tag pos">' + sentWords.positive[i][0] + ' (' + sentWords.positive[i][1] + ')</span>';
+  for (var i = 0; i < sentWords.neutral.length; i++) neuHtml += '<span class="word-tag">' + sentWords.neutral[i][0] + ' (' + sentWords.neutral[i][1] + ')</span>';
+  for (var i = 0; i < sentWords.negative.length; i++) negHtml += '<span class="word-tag neg">' + sentWords.negative[i][0] + ' (' + sentWords.negative[i][1] + ')</span>';
+
+  var tableRows = '';
+  for (var i = 0; i < comments.length; i++) {
+    var c = comments[i];
+    var contentFull = escapeHtml(c.content);
+    var sentLabel = c.sentiment === 'positive' ? '正面' : c.sentiment === 'negative' ? '负面' : '中性';
+    var sentClass = c.sentiment === 'positive' ? 'pos' : c.sentiment === 'negative' ? 'neg' : 'neu';
+    var themeArr = window._commentThemeMap[i] || [];
+    var themesAttr = themeArr.length ? themeArr.join(',') : '__none__';
+    var themesDisplay = themeArr.length ? themeArr.join('、') : '<span style="color:#aaa">无</span>';
+    tableRows += '<tr data-sentiment="' + c.sentiment + '" data-themes="' + escapeHtml(themesAttr) + '"><td>' + (i + 1) + '</td><td>' + c.nickname + '</td><td class="comment-content-cell">' + contentFull + '</td><td><span class="badge badge-' + sentClass + '">' + sentLabel + '</span></td><td>' + c.sentiment_score + '</td><td>' + c.like_count + '</td><td>' + c.publish_time + '</td><td>' + c.ip_location + '</td><td>' + themesDisplay + '</td></tr>';
+  }
+
+  var html = '<h2 class="section-title">&#128202; 分析结果概览</h2>' +
+    articleBox +
+    '<div class="summary-cards">' +
+      '<div class="summary-card sc-purple"><div class="value">' + sd.total + '</div><div class="label">评论总数</div></div>' +
+      '<div class="summary-card sc-green"><div class="value">' + sd.positive + '</div><div class="label">正面评论</div></div>' +
+      '<div class="summary-card sc-blue"><div class="value">' + sd.neutral + '</div><div class="label">中性评论</div></div>' +
+      '<div class="summary-card sc-red"><div class="value">' + sd.negative + '</div><div class="label">负面评论</div></div>' +
+    '</div>' +
+    '<div class="desc-box"><h3>&#128172; 整体评价</h3><p>' + desc + '</p><p class="meta">情感分数 <strong style="color:#667eea;font-size:1.2em">' + sd.avgScore + '</strong>　|　总点赞 <strong>' + totalLikes + '</strong>　|　TOP 地域 <strong>' + topLoc + '</strong></p></div>' +
+    '<h2 class="section-title">&#129302; AI 优化</h2>' +
+    '<div style="margin-bottom:14px">' +
+      '<span style="font-weight:600;font-size:14px;margin-right:8px">模型:</span>' +
+      '<select id="aiModelSelect" onchange="onAiModelChange()" style="padding:6px 12px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px;background:#fff">' +
+        '<option value="deepseek|deepseek-v4-pro">DeepSeek V4 Pro</option>' +
+        '<option value="dashscope|qwen-turbo">Qwen Turbo (免费)</option>' +
+        '<option value="dashscope|qwen-plus">Qwen Plus</option>' +
+      '</select>' +
+    '</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">' +
+      '<div class="chart-card">' +
+        '<h3>AI 分词优化</h3>' +
+        '<button class="btn-sm btn-add" onclick="runAiOptimizeWords()">开始 AI 分词优化</button>' +
+        '<div id="aiWordsResult" style="margin-top:12px"><p style="color:#888;font-size:13px">点击按钮，基于当前评论提取高频业务关键词。发送给模型的数据已脱敏（仅评论正文）。</p></div>' +
+      '</div>' +
+      '<div class="chart-card">' +
+        '<h3>AI 深度分析</h3>' +
+        '<button class="btn-sm btn-rm" onclick="runAiAnalyze()">开始 AI 深度分析</button>' +
+        '<div id="aiAnalysisResult" style="margin-top:12px"><p style="color:#888;font-size:13px">点击按钮，对评论做整体情感、主题与改进建议分析。发送给模型的数据已脱敏（仅评论正文）。</p></div>' +
+      '</div>' +
+      '<div class="chart-card">' +
+        '<h3>AI 逐条标注</h3>' +
+        '<button class="btn-sm" style="background:#e67e22" onclick="runAiTagComments()">AI 逐条标注</button>' +
+        '<div id="aiTagResult" style="margin-top:12px"><p style="color:#888;font-size:13px">用 AI 为每条评论标注情感和主题，覆盖本地分类结果。评论多时自动分批。</p></div>' +
+      '</div>' +
+    '</div>' +
+    '<h2 class="section-title">&#128200; 可视化分析</h2>' +
+    '<div class="chart-grid">' +
+      '<div class="chart-card"><h3>情感分布</h3><canvas id="cPie"></canvas></div>' +
+      '<div class="chart-card"><h3>高频词汇 Top 15</h3><canvas id="cBar"></canvas></div>' +
+      '<div class="chart-card"><h3>词云图</h3><div class="wc-container" id="wc1"></div></div>' +
+      '<div class="chart-card" style="grid-column:1/-1"><h3>地域分布 Top 10</h3><canvas id="cLoc"></canvas></div>' +
+    '</div>' +
+    '<h2 class="section-title">&#128292; 高频词汇详情</h2>' +
+    '<div class="chart-card"><h3>Top 30 高频词</h3><div class="word-list">' + topWordsHtml + '</div></div>' +
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px">' +
+      '<div class="chart-card"><h3>&#128522; 正面高频词</h3><div class="word-list">' + posHtml + '</div></div>' +
+      '<div class="chart-card"><h3>&#128528; 中性高频词</h3><div class="word-list">' + neuHtml + '</div></div>' +
+      '<div class="chart-card"><h3>&#128532; 负面高频词</h3><div class="word-list">' + negHtml + '</div></div>' +
+    '</div>' +
+    '<h2 class="section-title" style="margin-top:25px">&#128221; 原始评论数据 <span style="font-size:.6em;color:#888" id="commentTotalLabel">共 ' + comments.length + ' 条</span></h2>' +
+    buildCommentFilterBar(comments) +
+    '<div class="table-wrap"><table class="data-table"><thead><tr><th>序号</th><th>用户</th><th>评论内容</th><th>情感</th><th>分数</th><th>点赞</th><th>时间</th><th>IP属地</th><th>主题</th></tr></thead><tbody id="commentTableBody">' + tableRows + '</tbody></table></div>';
+
+  document.getElementById('res').innerHTML = html;
+  document.getElementById('res').classList.add('show');
+  restoreAiModel();
+
+  // 如果 AI 深度分析已运行过，恢复主题筛选
+  if (window._aiThemes && window._aiThemes.length) {
+    rebuildThemeFilters(window._aiThemes, comments);
+  }
+
+  setTimeout(function() {
+    pieChart('cPie', sd);
+    barChart('cBar', topWords.slice(0, 15));
+    locChart('cLoc', locDist);
+    renderWordCloud('wc1', topWords.slice(0, 40));
+  }, 100);
+}
+
+/* ========== 渲染结果（多文章） ========== */
+function renderMultiple(allComments, articleResults, allTopWordsArg) {
+  destroyCharts();
+  var allTopWords = (allTopWordsArg && allTopWordsArg.length) ? allTopWordsArg : extractWordFreq(allComments, 30);
+
+  var topWordsHtml = '';
+  for (var i = 0; i < allTopWords.length; i++) {
+    topWordsHtml += '<span class="word-tag">' + allTopWords[i][0] + ' (' + allTopWords[i][1] + ')</span>';
+  }
+
+  var cmpRows = '';
+  for (var i = 0; i < articleResults.length; i++) {
+    var r = articleResults[i];
+    var sentClass = r.overall_sentiment === 'positive' ? 'pos' : r.overall_sentiment === 'negative' ? 'neg' : 'neu';
+    var sentLabel = r.overall_sentiment === 'positive' ? '正面' : r.overall_sentiment === 'negative' ? '负面' : '中性';
+    cmpRows += '<tr><td>文章' + r.index + '</td><td>' + r.total_comments + '</td><td style="color:#2ecc71;font-weight:bold">' + r.positive_count + '</td><td style="color:#3498db;font-weight:bold">' + r.neutral_count + '</td><td style="color:#e74c3c;font-weight:bold">' + r.negative_count + '</td><td style="font-size:1.1em">' + r.average_score + '</td><td><span class="badge badge-' + sentClass + '">' + sentLabel + '</span></td></tr>';
+  }
+
+  var tableRows = '';
+  for (var i = 0; i < allComments.length; i++) {
+    var c = allComments[i];
+    var contentFull = escapeHtml(c.content);
+    var sentLabel = c.sentiment === 'positive' ? '正面' : c.sentiment === 'negative' ? '负面' : '中性';
+    var sentClass = c.sentiment === 'positive' ? 'pos' : c.sentiment === 'negative' ? 'neg' : 'neu';
+    tableRows += '<tr><td>' + (i + 1) + '</td><td>文章' + c.article_index + '</td><td>' + c.nickname + '</td><td class="comment-content-cell">' + contentFull + '</td><td><span class="badge badge-' + sentClass + '">' + sentLabel + '</span></td><td>' + c.sentiment_score + '</td><td>' + c.like_count + '</td><td>' + c.publish_time + '</td><td>' + c.ip_location + '</td></tr>';
+  }
+
+  var html = '<h2 class="section-title">&#128202; 多文章对比分析结果</h2>' +
+    '<div class="summary-cards">' +
+      '<div class="summary-card sc-purple"><div class="value">' + articleResults.length + '</div><div class="label">文章数量</div></div>' +
+      '<div class="summary-card sc-blue"><div class="value">' + allComments.length + '</div><div class="label">总评论数</div></div>' +
+    '</div>' +
+    '<h2 class="section-title">&#128200; 各文章分析对比</h2>' +
+    '<table class="cmp-table"><thead><tr><th>文章</th><th>总评论</th><th>正面</th><th>中性</th><th>负面</th><th>平均分</th><th>倾向</th></tr></thead><tbody>' + cmpRows + '</tbody></table>' +
+    '<div class="chart-grid">' +
+      '<div class="chart-card"><h3>情感趋势对比</h3><canvas id="cTrend"></canvas></div>' +
+      '<div class="chart-card"><h3>情感分数走势</h3><canvas id="cScore"></canvas></div>' +
+      '<div class="chart-card" style="grid-column:1/-1"><h3>综合词云</h3><div class="wc-container" id="wc2"></div></div>' +
+    '</div>' +
+    '<h2 class="section-title">&#128292; 综合高频词 Top 30</h2>' +
+    '<div class="chart-card"><div class="word-list">' + topWordsHtml + '</div></div>' +
+    '<h2 class="section-title" style="margin-top:25px">&#128221; 原始评论数据汇总</h2>' +
+    '<div class="table-wrap"><table class="data-table"><thead><tr><th>序号</th><th>文章</th><th>用户</th><th>评论内容</th><th>情感</th><th>分数</th><th>点赞</th><th>时间</th><th>IP属地</th></tr></thead><tbody>' + tableRows + '</tbody></table></div>';
+
+  document.getElementById('res').innerHTML = html;
+  document.getElementById('res').classList.add('show');
+  setTimeout(function() {
+    trendChart('cTrend', articleResults);
+    scoreLineChart('cScore', articleResults);
+    renderWordCloud('wc2', allTopWords.slice(0, 50));
+  }, 100);
+}
+
+/* ========== AI 优化 ========== */
+
+function getAiModel() {
+  var sel = document.getElementById('aiModelSelect');
+  if (!sel) return { provider: 'deepseek', model: 'deepseek-v4-pro' };
+  var v = sel.value.split('|');
+  return { provider: v[0], model: v[1] };
+}
+
+function onAiModelChange() {
+  var m = getAiModel();
+  try { localStorage.setItem('aiModel', m.provider + '|' + m.model); } catch(e) {}
+}
+
+function restoreAiModel() {
+  var sel = document.getElementById('aiModelSelect');
+  if (!sel) return;
+  try {
+    var saved = localStorage.getItem('aiModel') || 'deepseek|deepseek-v4-pro';
+    sel.value = saved;
+  } catch(e) {}
+}
+
+function runAiOptimizeWords() {
+  if (!currentSingleRequest) { alert('请先点击「开始分析」'); return; }
+  var res = document.getElementById('aiWordsResult');
+  res.innerHTML = '<p>AI 分词优化中，请稍候...</p>';
+  var m = getAiModel();
+  var body = {};
+  for (var k in currentSingleRequest) body[k] = currentSingleRequest[k];
+  body.provider = m.provider;
+  body.model = m.model;
+  fetch('/api/ai-optimize-words', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (!data.success) throw new Error(data.message);
+    renderOptimizedWords(data.optimized, data.top_words);
+  }).catch(function(e) {
+    res.innerHTML = '<p style="color:red">AI 分词优化失败：' + (e.message || e) + '</p>';
+  });
+}
+
+function renderOptimizedWords(optimized, topWords) {
+  var res = document.getElementById('aiWordsResult');
+  if (optimized.error) {
+    res.innerHTML = '<p style="color:red">' + optimized.error + '</p>';
+    return;
+  }
+  var words = optimized.optimized_words || [];
+  window._optimizedWords = words;
+  window._optimizedWordSentiments = {};
+
+  // 先画占位（未标注），再异步拉 AI 建议
+  var html = '<h4 style="margin-bottom:8px">AI 提取的高频业务词</h4><div class="word-list" style="margin-bottom:10px;align-items:center" id="aiWordTagList">';
+  for (var i = 0; i < words.length; i++) {
+    html += buildOptimizedWordTagHtml(words[i], i);
+  }
+  html += '</div>';
+  if (words.length) {
+    html += '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button class="btn-sm btn-add" onclick="applyOptimizedWords()">应用到词云</button>' +
+      '<button class="btn-sm" style="background:#3498db" onclick="batchAddAiWordsToLexicon()">批量加入词库</button>' +
+      '</div>';
+  }
+  var removed = optimized.removed_words || [];
+  if (removed.length) {
+    html += '<p style="margin-top:10px;color:#666;font-size:12px">已过滤：' + removed.join('、') + '</p>';
+  }
+  res.innerHTML = html;
+
+  // 异步：对未标注词批量请求 AI 情感建议
+  autoTagOptimizedWordSentiments(words, function() {
+    reRenderOptimizedWordTags(words);
+  });
+}
+
+/* -- Feature 1 helpers -- */
+
+function buildOptimizedWordTagHtml(w, idx) {
+  var wordStr = w.word || w;
+  var sent = window._optimizedWordSentiments[wordStr] || '';
+  var sentClass = sent === 'positive' ? 'pos-s' : sent === 'negative' ? 'neg-s' : sent === 'neutral' ? 'neu-s' : 'none-s';
+  var sentLabel = sent === 'positive' ? '正面' : sent === 'negative' ? '负面' : sent === 'neutral' ? '中性' : '';
+  var inLex = !!LEXICON[wordStr];
+  var esc = escapeHtml(wordStr).replace(/'/g, "\\'");
+
+  var html = '<span class="word-tag-wrap">';
+  html += '<span class="word-tag ' + sentClass + '">' + wordStr + ' (' + (w.count || 0) + ')' + (sentLabel ? ' <small>' + sentLabel + '</small>' : '') + '</span>';
+  html += '<span class="dd-toggle">&#9660;</span>';
+  html += '<div class="word-tag-dropdown">';
+  html += '<div onclick="quickSetWordSentiment(\'' + esc + '\',\'positive\',' + idx + ')">正面</div>';
+  html += '<div onclick="quickSetWordSentiment(\'' + esc + '\',\'neutral\',' + idx + ')">中性</div>';
+  html += '<div onclick="quickSetWordSentiment(\'' + esc + '\',\'negative\',' + idx + ')">负面</div>';
+  html += '<div onclick="quickSetWordAsStopword(\'' + esc + '\',' + idx + ')">停用词</div>';
+  html += '</div>';
+  if (!inLex) {
+    html += ' <button class="btn-sm btn-add" style="padding:2px 8px;font-size:11px" onclick="addSingleAiWordToLexicon(' + idx + ')">+词库</button>';
+  } else {
+    html += ' <span style="font-size:11px;color:#27ae60;margin-left:2px">已入库</span>';
+  }
+  html += '</span>';
+  return html;
+}
+
+function reRenderOptimizedWordTags(words) {
+  var list = document.getElementById('aiWordTagList');
+  if (!list) return;
+  var html = '';
+  for (var i = 0; i < words.length; i++) {
+    html += buildOptimizedWordTagHtml(words[i], i);
+  }
+  list.innerHTML = html;
+}
+
+function autoTagOptimizedWordSentiments(words, callback) {
+  // 先从 LEXICON 里拿已知情感
+  var unknown = [];
+  for (var i = 0; i < words.length; i++) {
+    var wordStr = words[i].word || words[i];
+    var entry = LEXICON[wordStr];
+    if (entry && entry.enabled && !entry.is_stopword && entry.sentiment) {
+      window._optimizedWordSentiments[wordStr] = entry.sentiment;
+    } else if (entry && entry.enabled && entry.is_stopword) {
+      window._optimizedWordSentiments[wordStr] = ''; // 停用词不显情感
+    } else {
+      unknown.push(wordStr);
+    }
+  }
+  if (!unknown.length) { if (callback) callback(); return; }
+
+  // 调 AI 建议接口
+  var m = getAiModel();
+  var body = { words: unknown, provider: m.provider, model: m.model };
+  if (currentComments.length) {
+    body.comments = currentComments.slice(0, 80).map(function(c) {
+      return { content: c.content, like_count: c.like_count || 0 };
+    });
+  } else if (currentSingleRequest) {
+    body.url = currentSingleRequest.url;
+    body.comment_id = currentSingleRequest.comment_id;
+  }
+  fetch('/api/lexicon/suggest-sentiment', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (data.success && data.suggestions && data.suggestions.labels) {
+      var labels = data.suggestions.labels;
+      for (var w in labels) {
+        window._optimizedWordSentiments[w] = labels[w];
+      }
+    }
+    if (callback) callback();
+  }).catch(function(e) {
+    console.warn('auto suggest sentiment failed:', e);
+    if (callback) callback();
+  });
+}
+
+function quickSetWordSentiment(word, sentiment, idx) {
+  batchUpdateLexicon([{ word: word, sentiment: sentiment, is_stopword: false, enabled: true }], 'manual', function(err) {
+    if (err) { alert('保存失败：' + err.message); return; }
+    window._optimizedWordSentiments[word] = sentiment;
+    reRenderOptimizedWordTags(window._optimizedWords || []);
+  });
+}
+
+function quickSetWordAsStopword(word, idx) {
+  batchUpdateLexicon([{ word: word, is_stopword: true, enabled: true }], 'manual', function(err) {
+    if (err) { alert('保存失败：' + err.message); return; }
+    window._optimizedWordSentiments[word] = '';
+    reRenderOptimizedWordTags(window._optimizedWords || []);
+  });
+}
+
+function addSingleAiWordToLexicon(idx) {
+  var words = window._optimizedWords || [];
+  if (!words[idx]) return;
+  var w = words[idx];
+  var wordStr = w.word || w;
+  var sentiment = window._optimizedWordSentiments[wordStr] || null;
+  batchUpdateLexicon([{
+    word: wordStr,
+    category: w.category || '',
+    sentiment: sentiment,
+    is_stopword: false,
+    enabled: true
+  }], 'ai-optimize', function(err) {
+    if (err) alert('加入词库失败：' + err.message);
+    else reRenderOptimizedWordTags(words);
+  });
+}
+
+function batchAddAiWordsToLexicon() {
+  var words = window._optimizedWords || [];
+  if (!words.length) return;
+  var entries = [];
+  for (var i = 0; i < words.length; i++) {
+    var w = words[i];
+    var wordStr = w.word || w;
+    if (LEXICON[wordStr]) continue;
+    entries.push({
+      word: wordStr,
+      category: w.category || '',
+      sentiment: window._optimizedWordSentiments[wordStr] || null,
+      is_stopword: false,
+      enabled: true
+    });
+  }
+  if (!entries.length) { alert('所有词都已在词库中'); return; }
+  batchUpdateLexicon(entries, 'ai-optimize', function(err) {
+    if (err) alert('批量加入失败：' + err.message);
+    else reRenderOptimizedWordTags(words);
+  });
+}
+
+function applyOptimizedWords() {
+  if (!window._optimizedWords) return;
+  var pairs = [];
+  for (var i = 0; i < window._optimizedWords.length; i++) {
+    var w = window._optimizedWords[i];
+    pairs.push([w.word || w, w.count || 0]);
+  }
+  renderWordCloud('wc1', pairs.slice(0, 40));
+}
+
+function runAiAnalyze() {
+  if (!currentSingleRequest) { alert('请先点击「开始分析」'); return; }
+  var res = document.getElementById('aiAnalysisResult');
+  res.innerHTML = '<p>AI 深度分析中，请稍候...</p>';
+  var m = getAiModel();
+  var body = {};
+  for (var k in currentSingleRequest) body[k] = currentSingleRequest[k];
+  body.provider = m.provider;
+  body.model = m.model;
+  fetch('/api/ai-analyze', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (!data.success) throw new Error(data.message);
+    renderAiAnalysis(data.analysis);
+  }).catch(function(e) {
+    res.innerHTML = '<p style="color:red">AI 深度分析失败：' + (e.message || e) + '</p>';
+  });
+}
+
+function runAiTagComments() {
+  if (!currentComments.length) { alert('请先点击「开始分析」'); return; }
+  var res = document.getElementById('aiTagResult');
+  var m = getAiModel();
+  res.innerHTML = '<p>AI 逐条标注中（模型: ' + m.model + '），请稍候...</p>';
+
+  var body = {
+    comments: currentComments.slice(0, 500).map(function(c) {
+      return { content: c.content, like_count: c.like_count || 0 };
+    }),
+    provider: m.provider,
+    model: m.model
+  };
+  // 如果有已缓存的文章请求参数，也带上以便后端抓取
+  if (currentSingleRequest) {
+    body.url = currentSingleRequest.url;
+    body.comment_id = currentSingleRequest.comment_id;
+  }
+
+  fetch('/api/ai-tag-comments', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (!data.success) throw new Error(data.message);
+    applyAiTagResults(data.results, data.batches, data.total);
+  }).catch(function(e) {
+    res.innerHTML = '<p style="color:red">AI 逐条标注失败：' + (e.message || e) + '</p>';
+  });
+}
+
+function applyAiTagResults(results, batches, total) {
+  var res = document.getElementById('aiTagResult');
+  if (!results || !results.length) {
+    res.innerHTML = '<p style="color:red">AI 未返回有效标注结果</p>';
+    return;
+  }
+
+  // 1. 收集所有主题（去重，排除 error 条目）
+  var themeSet = {};
+  var tagged = 0;
+  for (var i = 0; i < results.length; i++) {
+    var r = results[i];
+    if (r.error) continue;
+    var idx = r.idx;
+    if (idx == null || idx >= currentComments.length) continue;
+    // 覆盖评论情感
+    currentComments[idx].sentiment = r.sentiment;
+    currentComments[idx].sentiment_score = r.sentiment === 'positive' ? 0.8 : r.sentiment === 'negative' ? 0.2 : 0.5;
+    currentComments[idx]._ai_themes = r.themes || [];
+    // 收集主题
+    var themes = r.themes || [];
+    for (var j = 0; j < themes.length; j++) themeSet[themes[j]] = true;
+    tagged++;
+  }
+
+  // 2. 重建 commentThemeMap
+  var themesArr = Object.keys(themeSet);
+  window._aiThemes = themesArr.map(function(name) { return { name: name, count: 0, quotes: [] }; });
+  window._commentThemeMap = {};
+  for (var i = 0; i < currentComments.length; i++) {
+    window._commentThemeMap[i] = currentComments[i]._ai_themes || [];
+  }
+
+  // 3. 刷新表格：遍历 tbody 更新情感列 + 主题列 + data-themes
+  var rows = document.querySelectorAll('#commentTableBody tr');
+  for (var i = 0; i < rows.length; i++) {
+    var c = currentComments[i];
+    if (!c) continue;
+    var row = rows[i];
+    // 情感 badge
+    var sentLabel = c.sentiment === 'positive' ? '正面' : c.sentiment === 'negative' ? '负面' : '中性';
+    var sentClass = c.sentiment === 'positive' ? 'pos' : c.sentiment === 'negative' ? 'neg' : 'neu';
+    var badgeCell = row.querySelector('td:nth-child(4)');
+    if (badgeCell) badgeCell.innerHTML = '<span class="badge badge-' + sentClass + '">' + sentLabel + '</span>';
+    // 分数
+    var scoreCell = row.querySelector('td:nth-child(5)');
+    if (scoreCell) scoreCell.textContent = c.sentiment_score;
+    // data-sentiment
+    row.setAttribute('data-sentiment', c.sentiment);
+    // 主题列
+    var themeArr = window._commentThemeMap[i] || [];
+    row.setAttribute('data-themes', themeArr.length ? themeArr.join(',') : '__none__');
+    var themeCell = row.querySelector('td:last-child');
+    if (themeCell) themeCell.innerHTML = themeArr.length ? themeArr.join('、') : '<span style="color:#aaa">无</span>';
+  }
+
+  // 4. 重建主题筛选 checkbox
+  var themeRow = document.getElementById('themeFilterRow');
+  var themeSpan = document.getElementById('themeFilterCheckboxes');
+  if (themeRow && themeSpan && themesArr.length) {
+    // 重新统计每个主题的评论数
+    var counts = {};
+    for (var i = 0; i < currentComments.length; i++) {
+      var arr = window._commentThemeMap[i] || [];
+      for (var j = 0; j < arr.length; j++) {
+        counts[arr[j]] = (counts[arr[j]] || 0) + 1;
+      }
+    }
+    // 统计无主题数
+    var noTheme = 0;
+    for (var i = 0; i < currentComments.length; i++) {
+      if (!(window._commentThemeMap[i] || []).length) noTheme++;
+    }
+    var html = '';
+    for (var t = 0; t < themesArr.length; t++) {
+      var name = themesArr[t];
+      html += '<label><input type="checkbox" class="filter-cb-theme" value="' + escapeHtml(name) + '" checked onchange="applyCommentFilters()"> ' + escapeHtml(name) + ' (' + (counts[name] || 0) + ')</label>';
+    }
+    html += '<label><input type="checkbox" class="filter-cb-theme" value="__none__" checked onchange="applyCommentFilters()"> 无主题 (' + noTheme + ')</label>';
+    themeSpan.innerHTML = html;
+    themeRow.style.display = 'flex';
+  }
+
+  // 5. 应用筛选 + 更新计数
+  applyCommentFilters();
+
+  var batchInfo = batches > 1 ? '（分 ' + batches + ' 批）' : '';
+  res.innerHTML = '<p style="color:#27ae60">标注完成！共 AI 标注 <strong>' + tagged + '</strong> 条评论' + batchInfo + '，识别 <strong>' + themesArr.length + '</strong> 个主题。</p>';
+}
+
+/* ========== 评论筛选（情感 + AI 主题） ========== */
+
+function buildCommentFilterBar(comments) {
+  var sd = analyzeSentiment(comments);
+  var html = '<div class="filter-bar" id="commentFilterBar">';
+
+  // 情感筛选行
+  html += '<div class="filter-row">';
+  html += '<span class="filter-label">情感筛选:</span>';
+  html += '<button class="btn-filter-toggle" onclick="filterSelectAll(\'sentiment\')">全选</button>';
+  html += '<button class="btn-filter-toggle" onclick="filterSelectNone(\'sentiment\')">全不选</button>';
+  html += '<label><input type="checkbox" class="filter-cb-sentiment" value="positive" checked onchange="applyCommentFilters()"> 正面 (' + sd.positive + ')</label>';
+  html += '<label><input type="checkbox" class="filter-cb-sentiment" value="neutral" checked onchange="applyCommentFilters()"> 中性 (' + sd.neutral + ')</label>';
+  html += '<label><input type="checkbox" class="filter-cb-sentiment" value="negative" checked onchange="applyCommentFilters()"> 负面 (' + sd.negative + ')</label>';
+  html += '</div>';
+
+  // 主题筛选行（初始隐藏）
+  html += '<div class="filter-row" id="themeFilterRow" style="display:none">';
+  html += '<span class="filter-label">主题筛选:</span>';
+  html += '<button class="btn-filter-toggle" onclick="filterSelectAll(\'theme\')">全选</button>';
+  html += '<button class="btn-filter-toggle" onclick="filterSelectNone(\'theme\')">全不选</button>';
+  html += '<span id="themeFilterCheckboxes"></span>';
+  html += '</div>';
+
+  // 关键词搜索行
+  html += '<div class="filter-row">';
+  html += '<span class="filter-label">关键词:</span>';
+  html += '<input type="text" id="filterKeyword" class="filter-keyword-input" placeholder="输入关键词，空格分隔多个（如：抽卡 武器）" oninput="applyCommentFilters()">';
+  html += '</div>';
+
+  html += '</div>';
+  return html;
+}
+
+function applyCommentFilters() {
+  var sentCbs = document.querySelectorAll('.filter-cb-sentiment');
+  var activeSents = {};
+  for (var i = 0; i < sentCbs.length; i++) {
+    if (sentCbs[i].checked) activeSents[sentCbs[i].value] = true;
+  }
+
+  var themeCbs = document.querySelectorAll('.filter-cb-theme');
+  var activeThemes = {};
+  for (var j = 0; j < themeCbs.length; j++) {
+    if (themeCbs[j].checked) activeThemes[themeCbs[j].value] = true;
+  }
+  var hasThemes = themeCbs.length > 0;
+
+  var rows = document.querySelectorAll('#commentTableBody tr');
+  var visibleCount = 0;
+  for (var k = 0; k < rows.length; k++) {
+    var row = rows[k];
+    var sent = row.getAttribute('data-sentiment');
+    var themes = row.getAttribute('data-themes') || '__none__';
+
+    // 情感匹配（组内 OR）
+    if (!activeSents[sent]) { row.classList.add('filtered-hidden'); continue; }
+
+    // 主题匹配（组内 OR）：__none__ 匹配"无主题"checkbox，其余按主题名匹配
+    if (hasThemes) {
+      var themeArr = themes.split(',');
+      var themeMatch = false;
+      for (var m = 0; m < themeArr.length; m++) {
+        if (activeThemes[themeArr[m]]) { themeMatch = true; break; }
+      }
+      if (!themeMatch) { row.classList.add('filtered-hidden'); continue; }
+    }
+
+    // 关键词匹配（多关键词 AND）
+    if (!matchCommentKeywords(k)) { row.classList.add('filtered-hidden'); continue; }
+
+    row.classList.remove('filtered-hidden');
+    visibleCount++;
+  }
+
+  // 应用关键词高亮
+  applyKeywordHighlight(rows);
+
+  var label = document.getElementById('commentTotalLabel');
+  if (label) label.textContent = '显示 ' + visibleCount + ' / 共 ' + rows.length + ' 条';
+}
+
+function matchCommentKeywords(rowIndex) {
+  var input = document.getElementById('filterKeyword');
+  if (!input) return true;
+  var kw = input.value.trim();
+  if (!kw) return true;
+  var keywords = kw.split(/\s+/).filter(Boolean);
+  var comment = currentComments[rowIndex];
+  if (!comment) return true;
+  var text = comment.content || '';
+  for (var i = 0; i < keywords.length; i++) {
+    if (text.indexOf(keywords[i]) === -1) return false;
+  }
+  return true;
+}
+
+function applyKeywordHighlight(rows) {
+  var input = document.getElementById('filterKeyword');
+  if (!input) return;
+  var kw = input.value.trim();
+  for (var k = 0; k < rows.length; k++) {
+    var row = rows[k];
+    // 对全部行重设高亮（包括隐藏行），确保清空关键词时恢复原文
+    var cell = row.querySelector('.comment-content-cell');
+    if (!cell) continue;
+    var comment = currentComments[k];
+    if (!comment) continue;
+    var text = escapeHtml(comment.content || '');
+    if (!kw) { cell.innerHTML = text; continue; }
+    var keywords = kw.split(/\s+/).filter(Boolean);
+    for (var ki = 0; ki < keywords.length; ki++) {
+      var escapedKw = escapeHtml(keywords[ki]);
+      text = text.split(escapedKw).join('<mark>' + escapedKw + '</mark>');
+    }
+    cell.innerHTML = text;
+  }
+}
+
+function filterSelectAll(type) {
+  var cls = type === 'sentiment' ? '.filter-cb-sentiment' : '.filter-cb-theme';
+  var cbs = document.querySelectorAll(cls);
+  for (var i = 0; i < cbs.length; i++) cbs[i].checked = true;
+  applyCommentFilters();
+}
+
+function filterSelectNone(type) {
+  var cls = type === 'sentiment' ? '.filter-cb-sentiment' : '.filter-cb-theme';
+  var cbs = document.querySelectorAll(cls);
+  for (var i = 0; i < cbs.length; i++) cbs[i].checked = false;
+  applyCommentFilters();
+}
+
+function matchCommentThemes(commentText, themes) {
+  // 简单子串匹配：评论内容含主题名即命中
+  var matched = [];
+  for (var i = 0; i < themes.length; i++) {
+    var name = themes[i].name || '';
+    // 先检查主题名本身
+    if (name && commentText.indexOf(name) !== -1) {
+      matched.push(name);
+      continue;
+    }
+    // 再检查主题的代表性原话
+    var quotes = themes[i].quotes || [];
+    for (var j = 0; j < quotes.length; j++) {
+      if (quotes[j] && commentText.indexOf(quotes[j]) !== -1) {
+        matched.push(name);
+        break;
+      }
+    }
+  }
+  return matched;
+}
+
+function buildCommentThemeMap(comments, themes) {
+  var map = {};
+  for (var i = 0; i < comments.length; i++) {
+    map[i] = matchCommentThemes(comments[i].content || '', themes);
+  }
+  window._commentThemeMap = map;
+}
+
+function rebuildThemeFilters(themes, comments) {
+  var row = document.getElementById('themeFilterRow');
+  var span = document.getElementById('themeFilterCheckboxes');
+  if (!row || !span) return;
+  if (!themes || !themes.length) { row.style.display = 'none'; return; }
+
+  // 重建评论→主题映射
+  buildCommentThemeMap(comments, themes);
+
+  // 更新表格行的 data-themes 属性（空数组用 __none__ 哨兵值）
+  var rows = document.querySelectorAll('#commentTableBody tr');
+  var noThemeCount = 0;
+  for (var i = 0; i < rows.length; i++) {
+    var themeArr = window._commentThemeMap[i] || [];
+    rows[i].setAttribute('data-themes', themeArr.length ? themeArr.join(',') : '__none__');
+    if (!themeArr.length) noThemeCount++;
+    // 更新主题列显示文本
+    var td = rows[i].querySelector('td:last-child');
+    if (td) td.innerHTML = themeArr.length ? themeArr.join('、') : '<span style="color:#aaa">无</span>';
+  }
+
+  // 统计每个主题下的评论数
+  var counts = {};
+  for (var j = 0; j < comments.length; j++) {
+    var arr = window._commentThemeMap[j] || [];
+    for (var k = 0; k < arr.length; k++) {
+      counts[arr[k]] = (counts[arr[k]] || 0) + 1;
+    }
+  }
+
+  var html = '';
+  for (var t = 0; t < themes.length; t++) {
+    var name = themes[t].name || '';
+    var count = counts[name] || (themes[t].count || 0);
+    html += '<label><input type="checkbox" class="filter-cb-theme" value="' + escapeHtml(name) + '" checked onchange="applyCommentFilters()"> ' + escapeHtml(name) + ' (' + count + ')</label>';
+  }
+  // 无主题项 — value 用 __none__ 哨兵
+  html += '<label><input type="checkbox" class="filter-cb-theme" value="__none__" checked onchange="applyCommentFilters()"> 无主题 (' + noThemeCount + ')</label>';
+  span.innerHTML = html;
+  row.style.display = 'flex';
+}
+
+function renderAiAnalysis(analysis) {
+  var res = document.getElementById('aiAnalysisResult');
+  if (!analysis || analysis.error) {
+    res.innerHTML = '<p style="color:red">' + (analysis && analysis.error ? analysis.error : '分析结果为空') + '</p>';
+    return;
+  }
+  var sentiment = analysis.sentiment || { positive: 0, neutral: 0, negative: 0 };
+  var total = sentiment.positive + sentiment.neutral + sentiment.negative || 1;
+  var html = '<div class="desc-box" style="margin-bottom:12px"><h3>整体总结</h3>';
+  html += '<p>' + (analysis.summary || '-') + '</p>';
+  html += '<p class="meta">AI 估算情感占比：正面 ' + sentiment.positive + '%　中性 ' + sentiment.neutral + '%　负面 ' + sentiment.negative + '%</p>';
+  html += '</div>';
+
+  var themes = analysis.themes || [];
+  if (themes.length) {
+    html += '<div style="margin-bottom:12px"><h4 style="margin-bottom:8px">主题分类</h4>';
+    for (var i = 0; i < themes.length; i++) {
+      var t = themes[i];
+      html += '<div style="margin-bottom:10px"><span class="word-tag">' + (t.name || '主题') + ' (' + (t.count || 0) + ')</span>';
+      var quotes = t.quotes || [];
+      for (var j = 0; j < quotes.length; j++) {
+        html += '<span style="color:#666;font-size:12px">「' + quotes[j] + '」</span> ';
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+
+  var suggestions = analysis.suggestions || [];
+  if (suggestions.length) {
+    html += '<div><h4 style="margin-bottom:8px">改进建议</h4><ol>';
+    for (var i = 0; i < suggestions.length; i++) {
+      html += '<li>' + suggestions[i] + '</li>';
+    }
+    html += '</ol></div>';
+  }
+  res.innerHTML = html;
+
+  // 缓存 themes 并重建主题筛选
+  window._aiThemes = themes;
+  if (themes.length && currentComments.length) {
+    rebuildThemeFilters(themes, currentComments);
+  }
+}
+
+/* ========== 交互 ========== */
+function setMode(m, btn) {
+  mode = m;
+  var btns = document.querySelectorAll('.mode-btn');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+  btn.classList.add('active');
+  document.getElementById('singleInput').style.display = m === 'single' ? 'block' : 'none';
+  document.getElementById('multiInput').style.display = m === 'multiple' ? 'block' : 'none';
+  document.getElementById('res').classList.remove('show');
+  document.getElementById('errMsg').classList.remove('show');
+}
+
+function addUrl() {
+  if (urlN >= 10) { alert('最多10篇'); return; }
+  urlN++;
+  var d = document.createElement('div');
+  d.className = 'url-item';
+  d.innerHTML = '<input type="text" class="url-input" placeholder="文章 ' + urlN + ' URL"><button class="btn-sm btn-rm" onclick="rmUrl(this)">删除</button>';
+  document.getElementById('urlList').appendChild(d);
+}
+
+function rmUrl(btn) {
+  if (urlN <= 2) { alert('至少2篇'); return; }
+  btn.parentElement.remove();
+  urlN--;
+  var inputs = document.querySelectorAll('#urlList .url-item input');
+  for (var i = 0; i < inputs.length; i++) {
+    inputs[i].placeholder = '文章 ' + (i + 1) + ' URL';
+  }
+}
+
+function showErr(msg) {
+  var e = document.getElementById('errMsg');
+  e.textContent = msg;
+  e.classList.add('show');
+}
+
+function go() {
+  document.getElementById('errMsg').classList.remove('show');
+  document.getElementById('res').classList.remove('show');
+  ensureLexicon().then(runAnalysis).catch(function(e) {
+    showErr('词库加载失败：' + (e.message || e));
+  });
+}
+
+function runAnalysis() {
+  var urls = [];
+  var commentIds = {};  // url -> comment_id（仅单篇模式使用）
+  var titles = {};      // url -> title（仅单篇模式使用）
+  if (mode === 'single') {
+    var u = document.getElementById('singleUrl').value.trim();
+    var fallback = document.getElementById('singleCommentUrl').value.trim();
+    var cid = document.getElementById('singleCommentId').value.trim();
+    // 优先使用留言管理页 URL；如果没有，使用 fallback 里的公开链接或 comment_id
+    var finalUrl = u || fallback || '';
+    if (!finalUrl && !cid) { showErr('请选择文章、粘贴留言管理页链接或填写 comment_id'); return; }
+    urls = [finalUrl];
+    commentIds[finalUrl] = cid;
+    titles[finalUrl] = (articleMap[u] && articleMap[u].title) || (articleMap[fallback] && articleMap[fallback].title) || '';
+  } else {
+    var inputs = document.querySelectorAll('#urlList .url-item input');
+    for (var i = 0; i < inputs.length; i++) {
+      var v = inputs[i].value.trim();
+      if (v) urls.push(v);
+    }
+    if (urls.length < 2) { showErr('请至少输入2个有效URL'); return; }
+  }
+
+  document.getElementById('ld').classList.add('show');
+  document.getElementById('goBtn').disabled = true;
+
+  function done() {
+    document.getElementById('ld').classList.remove('show');
+    document.getElementById('goBtn').disabled = false;
+    document.getElementById('res').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  var chain;
+  if (mode === 'single') {
+    currentSingleRequest = { url: urls[0], comment_id: commentIds[urls[0]], title: titles[urls[0]] };
+    chain = fetchComments(urls[0], commentIds[urls[0]], titles[urls[0]]).then(function(data) {
+      var comments = normalizeComments(data.comments || []);
+      currentComments = comments;
+      renderSingle(comments, toPairs(data.top_words), data.article);
+    });
+  } else {
+    var allComments = [];
+    var articleResults = [];
+    var allTopMap = {};
+    var p = Promise.resolve();
+    for (var i = 0; i < urls.length; i++) {
+      (function(idx) {
+        p = p.then(function() {
+          return fetchComments(urls[idx]).then(function(data) {
+            var comments = normalizeComments(data.comments || []);
+            for (var j = 0; j < comments.length; j++) comments[j].article_index = idx + 1;
+            allComments = allComments.concat(comments);
+            var sd = analyzeSentiment(comments);
+            var overall = sd.avgScore >= 0.6 ? 'positive' : sd.avgScore >= 0.4 ? 'neutral' : 'negative';
+            articleResults.push({
+              index: idx + 1, url: urls[idx], total_comments: comments.length,
+              positive_count: sd.positive, neutral_count: sd.neutral, negative_count: sd.negative,
+              average_score: sd.avgScore, overall_sentiment: overall
+            });
+            var pairs = toPairs(data.top_words);
+            for (var k = 0; k < pairs.length; k++) {
+              allTopMap[pairs[k][0]] = (allTopMap[pairs[k][0]] || 0) + pairs[k][1];
+            }
+          });
+        });
+      })(i);
+    }
+    chain = p.then(function() {
+      currentComments = allComments;
+      var allTop = [];
+      for (var w in allTopMap) allTop.push([w, allTopMap[w]]);
+      allTop.sort(function(a, b) { return b[1] - a[1]; });
+      renderMultiple(allComments, articleResults, allTop.slice(0, 50));
+    });
+  }
+
+  chain.catch(function(e) {
+    showErr('分析出错: ' + (e.message || e));
+    console.error(e);
+  }).then(done);
+}
+
+/* ========== 页面加载检测 ========== */
+window.addEventListener('load', function() {
+  refreshLoginStatus();
+  loadLexicon().then(function() { lexiconReady = true; });
+  if (!ChartOK) {
+    var d = document.getElementById('debugInfo');
+    d.textContent = '提示：Chart.js图表库未加载成功（可能网络不通），但词云、数据表格等功能仍可正常使用。';
+    d.classList.add('show');
+  }
+});
+</script>
+</body>
+</html>

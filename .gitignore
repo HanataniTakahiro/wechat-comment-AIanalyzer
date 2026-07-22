@@ -1,0 +1,33 @@
+# 字节码
+__pycache__/
+*.pyc
+*.pyo
+
+# 敏感配置
+.env
+
+# 登录态（含个人 Cookie/Token）
+cookies/
+
+# 调试文件
+tmp_*.html
+
+# 开发工具链
+.omc/
+.openspec/
+.cursor/
+.codebuddy/
+.claude/
+
+# IDE
+.vscode/
+.idea/
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 旧版文件（已被替代）
+*qwen_text_client.py
+里程碑.txt
+抓包.txt
